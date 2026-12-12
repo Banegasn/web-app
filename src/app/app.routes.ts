@@ -30,6 +30,13 @@ export const routes: Routes = [
             ),
     },
     {
+        path: 'portfolio',
+        loadComponent: () =>
+            import('./portfolio/portfolio.component').then(
+                (m) => m.PortfolioComponent,
+            ),
+    },
+    {
         path: 'blog',
         resolve: {
             posts: () => {

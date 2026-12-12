@@ -19,6 +19,7 @@ import { RouterLink } from '@angular/router';
 
                 <nav class="footer-links" aria-label="Footer navigation">
                     <a routerLink="/">Home</a>
+                    <a routerLink="/portfolio">Portfolio</a>
                     <a routerLink="/blog">Blog</a>
                     <a href="https://github.com/Banegasn" target="_blank" rel="noopener noreferrer">
                         GitHub <span aria-hidden="true">↗</span>

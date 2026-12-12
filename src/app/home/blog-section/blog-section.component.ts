@@ -18,20 +18,24 @@ import { PostsService } from '../../services/posts.service';
         }
         .featured-card {
             display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+            align-items: stretch;
             overflow: hidden;
             text-decoration: none;
             color: inherit;
         }
         .featured-media {
             position: relative;
-            aspect-ratio: 16 / 10;
-            height: 100%;
+            min-width: 0;
+            width: 100%;
+            min-height: 22rem;
             overflow: hidden;
             background: var(--bg-subtle);
             border-inline-end: 1px solid var(--border-subtle);
         }
         .featured-image {
+            position: absolute;
+            inset: 0;
             display: block;
             width: 100%;
             height: 100%;
