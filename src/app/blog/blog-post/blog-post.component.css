@@ -117,7 +117,7 @@
     margin: 2.5rem 0;
 }
 
-.blog-post a {
+.blog-post .prose a {
     text-decoration: underline;
     color: var(--primary);
 }
