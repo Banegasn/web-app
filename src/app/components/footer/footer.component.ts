@@ -21,6 +21,10 @@ import { RouterLink } from '@angular/router';
                     <a routerLink="/">Home</a>
                     <a routerLink="/portfolio">Portfolio</a>
                     <a routerLink="/blog">Blog</a>
+                    <a routerLink="/about">About</a>
+                    <a href="https://www.linkedin.com/in/nicolasbanegas/" target="_blank" rel="noopener noreferrer">
+                        LinkedIn <span aria-hidden="true">↗</span>
+                    </a>
                     <a href="https://github.com/Banegasn" target="_blank" rel="noopener noreferrer">
                         GitHub <span aria-hidden="true">↗</span>
                     </a>
@@ -80,8 +84,9 @@ import { RouterLink } from '@angular/router';
 
         .footer-links {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 1.5rem;
+            gap: 0.65rem 1.4rem;
         }
 
         .footer-links a {
@@ -89,6 +94,7 @@ import { RouterLink } from '@angular/router';
             text-decoration: none;
             font-size: 0.875rem;
             font-weight: 500;
+            white-space: nowrap;
             transition: color var(--duration-fast) var(--ease-standard);
         }
 

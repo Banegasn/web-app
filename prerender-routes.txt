@@ -1,5 +1,6 @@
 /
 /portfolio
+/about
 /blog
 /tools/seo
 /tools/seo/en

@@ -1,0 +1,48 @@
+:host { display: block; }
+.about-hero { padding-block: clamp(4.5rem, 11vh, 7.75rem) clamp(3.75rem, 8vh, 5.5rem); }
+.about-light { position: absolute; inset-block-start: -35%; inset-inline: 10%; block-size: 75%; background: radial-gradient(ellipse 65% 60% at 50% 40%, var(--aura-primary), transparent 72%); opacity: 0.6; pointer-events: none; will-change: transform, opacity; }
+.hero-title { font-size: clamp(2.9rem, 6.8vw, 5.4rem); line-height: 1.04; letter-spacing: -0.042em; }
+.story-quote { font-family: var(--font-display); font-size: clamp(1.65rem, 3.2vw, 2.5rem); font-weight: 600; line-height: 1.24; letter-spacing: -0.03em; color: var(--text-primary); text-wrap: balance; }
+
+.systems-svg { overflow: visible; }
+.sys-track { cursor: pointer; transition: opacity 0.35s var(--ease-out); }
+.sys-track.is-dim { opacity: 0.32; }
+.sys-track.is-active .sys-label { fill: var(--text-primary); font-weight: 600; }
+.sys-track.is-active .sys-path { stroke-width: 2.2; }
+.sys-label { font-family: var(--font-sans); font-size: 13.5px; font-weight: 500; fill: var(--text-muted); transition: fill 0.25s var(--ease-out); }
+.sys-core { filter: drop-shadow(0 8px 22px rgba(37, 99, 235, 0.14)); }
+.sys-core-title { font-family: var(--font-display); font-size: 16px; font-weight: 800; letter-spacing: 0.05em; fill: var(--text-primary); }
+.sys-core-sub { font-family: var(--font-mono); font-size: 9.5px; font-weight: 600; letter-spacing: 0.14em; fill: var(--accent-primary); }
+.sys-orbit { transform-origin: 440px 125px; }
+.sys-pulse { opacity: 0; pointer-events: none; }
+
+.track-pill { padding: 0.4rem 0.9rem; border-radius: var(--radius-full); border: 1px solid var(--border-subtle); background: transparent; color: var(--text-muted); font-size: 0.8rem; font-weight: 500; cursor: pointer; transition: color var(--duration-fast), border-color var(--duration-fast), background-color var(--duration-fast); }
+.track-pill:hover { color: var(--text-primary); border-color: var(--border-strong); }
+.track-pill.is-active { background: var(--accent-soft); border-color: var(--accent-soft-border); color: var(--accent-primary); font-weight: 600; }
+
+.profile-grid { display: grid; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr); gap: 3rem 4rem; align-items: start; }
+.profile-figure { font-family: var(--font-display); font-size: clamp(3.5rem, 6vw, 4.75rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.05em; color: var(--text-primary); }
+
+.invite-card { overflow: clip; isolation: isolate; padding: clamp(2.75rem, 6vw, 4.25rem) clamp(1.75rem, 4vw, 3rem); box-shadow: var(--shadow-lg), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.invite-glow { position: absolute; inset-block-start: -40%; inset-inline: 15%; block-size: 90%; background: radial-gradient(ellipse 60% 60% at 50% 45%, rgba(59, 130, 246, 0.22), transparent 72%); pointer-events: none; }
+.invite-spotlight { position: absolute; inset: 0; background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 25%), rgba(96, 165, 250, 0.16), transparent 65%); opacity: 0; transition: opacity 0.35s var(--ease-out); pointer-events: none; }
+.invite-card:hover .invite-spotlight { opacity: 1; }
+
+@keyframes sys-signal { 0% { stroke-dashoffset: 646; opacity: 0; } 12% { opacity: 0.85; } 88% { opacity: 0.85; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+@keyframes sys-orbit { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: no-preference) {
+    .about-light, .invite-glow, .sys-glow { animation: ds-light-breathe 12s ease-in-out infinite alternate; }
+    .sys-orbit { animation: sys-orbit 14s linear infinite; }
+    .sys-pulse--1 { animation: sys-signal 5.6s cubic-bezier(0.4, 0, 0.2, 1) 1.2s infinite; }
+    .sys-pulse--2 { animation: sys-signal 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .sys-pulse--3 { animation: sys-signal 6.4s cubic-bezier(0.4, 0, 0.2, 1) 2.4s infinite; }
+    .hero-title, .hero-subtitle, .hero-actions, .editorial-block { animation: ds-editorial-rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .hero-subtitle { animation-delay: 80ms; }
+    .hero-actions { animation-delay: 160ms; }
+    .editorial-block { animation-delay: 220ms; }
+}
+
+@media (max-width: 780px) {
+    .profile-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+}

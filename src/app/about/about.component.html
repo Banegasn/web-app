@@ -1,0 +1,223 @@
+<main class="pb-20 md:pb-28">
+    <section class="about-hero relative overflow-clip border-b border-line-subtle" aria-labelledby="about-heading">
+        <div class="about-light" aria-hidden="true"></div>
+
+        <div class="ds-container relative z-10 max-w-3xl flex flex-col items-center text-center gap-5">
+            <h1 id="about-heading" class="hero-title ds-display m-0">
+                Hi, I'm Nico.
+                <span class="block">
+                    <em class="font-serif italic font-normal text-accent text-[1.12em] tracking-[-0.01em]">I build products people love.</em>
+                </span>
+            </h1>
+
+            <p class="hero-subtitle max-w-xl text-lg md:text-xl leading-relaxed text-ink-secondary m-0">
+                Software Tech Lead crafting fast, durable web platforms — helping teams turn complex systems into real
+                value.
+            </p>
+
+            <div class="hero-actions flex flex-wrap items-center justify-center gap-6 mt-2">
+                <a href="https://www.linkedin.com/in/nicolasbanegas/" target="_blank" rel="noopener noreferrer"
+                    class="ds-btn ds-btn--primary ds-sheen-btn px-6 min-h-12">
+                    <span>Say hello</span>
+                    <span aria-hidden="true">↗</span>
+                </a>
+                <a routerLink="/portfolio"
+                    class="inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-ink-secondary hover:text-ink border-b border-line hover:border-ink py-1 no-underline transition-colors">
+                    <span>Selected work</span>
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="ds-container pt-16 md:pt-24 max-w-4xl" aria-label="Systems and craft">
+        <div class="editorial-block flex flex-col items-center text-center">
+            <h2 class="story-quote max-w-2xl m-0">
+                Turning complex company systems into software that
+                <em class="font-serif italic font-normal text-accent">feels effortless.</em>
+            </h2>
+
+            <figure class="systems-visual w-full mt-10 md:mt-14 mb-0"
+                aria-label="Interactive diagram showing how company systems move through rapid proof of concept to scalable production">
+                <svg class="systems-svg hidden md:block w-full h-auto" viewBox="0 0 880 250" fill="none"
+                    xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true"
+                    (mouseleave)="clearHover()">
+                    <defs>
+                        <radialGradient id="sys-core-glow" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.26" />
+                            <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0" />
+                        </radialGradient>
+                        <linearGradient id="sys-ring-grad" x1="382" y1="67" x2="498" y2="183" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.9" />
+                            <stop offset="100%" stop-color="var(--accent-secondary)" stop-opacity="0.32" />
+                        </linearGradient>
+                        <linearGradient id="sys-in-grad" x1="175" y1="125" x2="384" y2="125" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="var(--border-strong)" stop-opacity="0.5" />
+                            <stop offset="100%" stop-color="var(--accent-primary)" stop-opacity="0.9" />
+                        </linearGradient>
+                        <linearGradient id="sys-out-grad" x1="496" y1="125" x2="705" y2="125" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="var(--accent-primary)" stop-opacity="0.95" />
+                            <stop offset="100%" stop-color="var(--accent-secondary)" stop-opacity="0.65" />
+                        </linearGradient>
+                    </defs>
+
+                    <circle class="sys-glow" cx="440" cy="125" r="110" fill="url(#sys-core-glow)" />
+
+                    <!-- Track 1: Legacy systems -> Fast delivery -->
+                    <g class="sys-track" [class.is-active]="activeTrack() === 'legacy'"
+                        [class.is-dim]="activeTrack() !== 'legacy'"
+                        (mouseenter)="selectTrack('legacy')" (click)="selectTrack('legacy')">
+                        <path class="sys-path" d="M182 48 C280 48, 308 125, 384 125" stroke="url(#sys-in-grad)" stroke-width="1.35" />
+                        <path class="sys-path" d="M496 125 C572 125, 600 48, 698 48" stroke="url(#sys-out-grad)" stroke-width="1.35" />
+                        <path class="sys-pulse sys-pulse--1" d="M182 48 C280 48, 308 125, 384 125 L496 125 C572 125, 600 48, 698 48"
+                            stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="28 620" />
+                        <circle cx="178" cy="48" r="4.5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="1.5" />
+                        <text x="160" y="53" text-anchor="end" class="sys-label">Legacy systems</text>
+                        <circle cx="702" cy="48" r="4.5" fill="var(--accent-primary)" />
+                        <text x="720" y="53" text-anchor="start" class="sys-label">Fast delivery</text>
+                        <rect x="20" y="28" width="175" height="40" fill="transparent" />
+                        <rect x="685" y="28" width="175" height="40" fill="transparent" />
+                    </g>
+
+                    <!-- Track 2: New products -> Scalable systems -->
+                    <g class="sys-track" [class.is-active]="activeTrack() === 'product'"
+                        [class.is-dim]="activeTrack() !== 'product'"
+                        (mouseenter)="selectTrack('product')" (click)="selectTrack('product')">
+                        <path class="sys-path" d="M182 125 L384 125" stroke="url(#sys-in-grad)" stroke-width="1.6" />
+                        <path class="sys-path" d="M496 125 L698 125" stroke="url(#sys-out-grad)" stroke-width="1.6" />
+                        <path class="sys-pulse sys-pulse--2" d="M182 125 L698 125"
+                            stroke="var(--accent-primary)" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="32 540" />
+                        <circle cx="178" cy="125" r="5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="1.75" />
+                        <text x="160" y="130" text-anchor="end" class="sys-label">New products</text>
+                        <circle cx="702" cy="125" r="10" fill="var(--accent-primary)" fill-opacity="0.14" />
+                        <circle cx="702" cy="125" r="5" fill="var(--accent-primary)" />
+                        <text x="720" y="130" text-anchor="start" class="sys-label">Scalable systems</text>
+                        <rect x="20" y="105" width="175" height="40" fill="transparent" />
+                        <rect x="685" y="105" width="175" height="40" fill="transparent" />
+                    </g>
+
+                    <!-- Track 3: Data & workflows -> Built to last -->
+                    <g class="sys-track" [class.is-active]="activeTrack() === 'data'"
+                        [class.is-dim]="activeTrack() !== 'data'"
+                        (mouseenter)="selectTrack('data')" (click)="selectTrack('data')">
+                        <path class="sys-path" d="M182 202 C280 202, 308 125, 384 125" stroke="url(#sys-in-grad)" stroke-width="1.35" />
+                        <path class="sys-path" d="M496 125 C572 125, 600 202, 698 202" stroke="url(#sys-out-grad)" stroke-width="1.35" />
+                        <path class="sys-pulse sys-pulse--3" d="M182 202 C280 202, 308 125, 384 125 L496 125 C572 125, 600 202, 698 202"
+                            stroke="var(--accent-primary)" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="28 620" />
+                        <circle cx="178" cy="202" r="4.5" fill="var(--bg-surface)" stroke="var(--accent-primary)" stroke-width="1.5" />
+                        <text x="160" y="207" text-anchor="end" class="sys-label">Data &amp; workflows</text>
+                        <circle cx="702" cy="202" r="4.5" fill="var(--accent-primary)" />
+                        <text x="720" y="207" text-anchor="start" class="sys-label">Built to last</text>
+                        <rect x="20" y="182" width="175" height="40" fill="transparent" />
+                        <rect x="685" y="182" width="175" height="40" fill="transparent" />
+                    </g>
+
+                    <!-- Center sculptural emblem with gentle orbital light dot -->
+                    <g class="sys-core">
+                        <circle cx="440" cy="125" r="62" fill="var(--bg-surface)" stroke="url(#sys-ring-grad)" stroke-width="1.5" />
+                        <circle cx="440" cy="125" r="50" fill="var(--accent-soft)" stroke="var(--accent-primary)" stroke-opacity="0.16" stroke-width="1" />
+                        <g class="sys-orbit">
+                            <circle cx="440" cy="63" r="3" fill="var(--accent-primary)" />
+                        </g>
+                        <text x="440" y="121" text-anchor="middle" class="sys-core-title">POC</text>
+                        <text x="440" y="139" text-anchor="middle" class="sys-core-sub">{{ currentTrackDetail().coreLabel }}</text>
+                    </g>
+                </svg>
+
+                <!-- Interactive track selector + live caption (works on both desktop & mobile) -->
+                <div class="mt-6 flex flex-col items-center gap-3">
+                    <div class="inline-flex flex-wrap items-center justify-center gap-2" role="tablist" aria-label="System focus">
+                        <button type="button" role="tab" class="track-pill"
+                            [class.is-active]="activeTrack() === 'legacy'"
+                            [attr.aria-selected]="activeTrack() === 'legacy'"
+                            (click)="selectTrack('legacy')">
+                            Legacy → Fast delivery
+                        </button>
+                        <button type="button" role="tab" class="track-pill"
+                            [class.is-active]="activeTrack() === 'product'"
+                            [attr.aria-selected]="activeTrack() === 'product'"
+                            (click)="selectTrack('product')">
+                            New products → Scale
+                        </button>
+                        <button type="button" role="tab" class="track-pill"
+                            [class.is-active]="activeTrack() === 'data'"
+                            [attr.aria-selected]="activeTrack() === 'data'"
+                            (click)="selectTrack('data')">
+                            Workflows → Built to last
+                        </button>
+                    </div>
+                    <p class="max-w-lg text-sm md:text-[0.95rem] text-ink-secondary m-0 min-h-[1.5rem] transition-opacity">
+                        {{ currentTrackDetail().caption }}
+                    </p>
+                </div>
+            </figure>
+        </div>
+
+        <div class="profile-grid mt-14 md:mt-20 pt-12 md:pt-16 border-t border-line-subtle">
+            <div class="flex flex-col items-start gap-3">
+                <p class="profile-figure m-0">
+                    10<span class="text-accent">+</span>
+                </p>
+                <p class="font-serif italic text-2xl md:text-[1.7rem] leading-[1.25] text-ink m-0 max-w-xs">
+                    years building products with care — from Barcelona.
+                </p>
+                @if (barcelonaTime()) {
+                    <p class="font-mono text-xs tracking-wider text-ink-muted m-0 mt-1">
+                        Barcelona · {{ barcelonaTime() }} local time
+                    </p>
+                }
+                <div class="flex items-center gap-5 mt-3 text-sm font-medium text-ink-muted">
+                    <a href="https://www.linkedin.com/in/nicolasbanegas/" target="_blank" rel="noopener noreferrer"
+                        class="text-ink-secondary hover:text-ink border-b border-line hover:border-ink pb-0.5 no-underline transition-colors">
+                        LinkedIn ↗
+                    </a>
+                    <a href="https://github.com/Banegasn" target="_blank" rel="noopener noreferrer"
+                        class="text-ink-secondary hover:text-ink border-b border-line hover:border-ink pb-0.5 no-underline transition-colors">
+                        GitHub ↗
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col gap-5 text-[1.025rem] leading-[1.78] text-ink-secondary">
+                <p class="m-0">
+                    I'm <strong class="text-ink font-semibold">Nico</strong> — a Software Tech Lead based in Barcelona,
+                    leading engineering teams at a global tech company and partnering with startups and established
+                    businesses worldwide.
+                </p>
+                <p class="m-0">
+                    What still excites me most is product craft and the details users actually feel. In my freelance
+                    work, I skip the bureaucracy and months of slide decks: we move straight to a working proof of
+                    concept, iterate in real time, and pair AI-native agility with senior engineering judgment.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="ds-container pt-16 md:pt-24 max-w-4xl" aria-labelledby="invite-heading">
+        <div class="invite-card relative rounded-3xl bg-[#090e1a] border border-slate-400/15 text-center shadow-lg"
+            [style.--mx]="spotX()" [style.--my]="spotY()" (mousemove)="onInvitePointerMove($event)">
+            <div class="invite-glow" aria-hidden="true"></div>
+            <div class="invite-spotlight" aria-hidden="true"></div>
+            <div class="relative z-10 max-w-lg mx-auto flex flex-col items-center gap-4">
+                <h2 id="invite-heading" class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight leading-[1.06] text-slate-50! m-0">
+                    Let's build something <em class="font-serif italic font-normal text-blue-400 text-[1.12em]">worth shipping.</em>
+                </h2>
+                <p class="text-base md:text-[1.05rem] leading-relaxed text-slate-300 text-balance m-0 mb-2">
+                    From a quick proof of concept to scaling core systems — let's talk.
+                </p>
+                <div class="flex flex-wrap items-center justify-center gap-3.5">
+                    <a href="https://www.linkedin.com/in/nicolasbanegas/" target="_blank" rel="noopener noreferrer"
+                        class="ds-sheen-btn inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-200 text-slate-950! text-[0.9375rem] font-semibold no-underline transition-all hover:-translate-y-0.5">
+                        <span>Say hello on LinkedIn</span>
+                        <span aria-hidden="true">↗</span>
+                    </a>
+                    <a routerLink="/portfolio"
+                        class="inline-flex items-center gap-2 px-5 py-3 rounded-lg border border-slate-400/30 hover:border-slate-200/60 hover:bg-white/5 text-slate-100! text-[0.9375rem] font-medium no-underline transition-colors">
+                        <span>Portfolio</span>
+                        <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>

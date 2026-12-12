@@ -12,7 +12,7 @@ const escapeXml = (value: string): string =>
                 "'": '&apos;',
             })[char]!,
     );
-export const staticPublicRoutes = ['/', '/portfolio', '/blog', '/tools/seo', '/tools/seo/en'];
+export const staticPublicRoutes = ['/', '/portfolio', '/about', '/blog', '/tools/seo', '/tools/seo/en'];
 
 export function renderSitemap(
     posts: PostSummary[],
