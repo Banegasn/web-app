@@ -45,6 +45,77 @@ export function passwordHash(password: string): string {
     const salt = randomBytes(16).toString('hex');
     return `${salt}:${scryptSync(password, salt, 64).toString('hex')}`;
 }
+export function resolveClientIp(request: Request): string {
+    const originSecret = process.env['CLOUDFLARE_ORIGIN_SECRET'];
+    const cfIp = request.header('cf-connecting-ip')?.trim();
+    if (
+        originSecret &&
+        cfIp &&
+        request.header('x-origin-secret') === originSecret
+    ) {
+        return cfIp;
+    }
+    return request.ip || 'unknown';
+}
+
+export type CredentialCheckResult =
+    | { ok: true }
+    | { ok: false; status: 401 | 429 | 503; error: string };
+
+export function verifyAdminCredentials(
+    usernameInput: unknown,
+    passwordInput: unknown,
+    clientKey: string,
+): CredentialCheckResult {
+    const username = process.env['ADMIN_USERNAME'];
+    const hash = process.env['ADMIN_PASSWORD_HASH'];
+    if (!username || !hash) {
+        return {
+            ok: false,
+            status: 503,
+            error: 'Configura ADMIN_USERNAME y ADMIN_PASSWORD_HASH en el servidor.',
+        };
+    }
+    const now = Date.now();
+    for (const [id, expires] of sessions)
+        if (expires <= now) sessions.delete(id);
+    for (const [id, attempt] of attempts)
+        if (attempt.until <= now) attempts.delete(id);
+    const attempt = attempts.get(clientKey) ?? {
+        count: 0,
+        until: now + 15 * 60 * 1000,
+    };
+    if (
+        attempt.count >= 10 ||
+        attempts.size >= 10000 ||
+        sessions.size >= 10000
+    ) {
+        return {
+            ok: false,
+            status: 429,
+            error: 'Demasiados intentos. Espera 15 minutos.',
+        };
+    }
+    attempt.count++;
+    attempts.set(clientKey, attempt);
+    const [salt, digest] = hash.split(':');
+    const password = typeof passwordInput === 'string' ? passwordInput : '';
+    if (
+        !salt ||
+        !/^[a-f0-9]{128}$/.test(digest ?? '') ||
+        password.length > 256
+    ) {
+        return { ok: false, status: 401, error: 'Usuario o contraseña incorrectos.' };
+    }
+    const actual = scryptSync(password, salt, 64);
+    const correct = timingSafeEqual(actual, Buffer.from(digest, 'hex'));
+    if (!correct || usernameInput !== username) {
+        return { ok: false, status: 401, error: 'Usuario o contraseña incorrectos.' };
+    }
+    attempts.delete(clientKey);
+    return { ok: true };
+}
+
 export function createAuthRouter(): Router {
     const router = Router();
     router.use((_req, res, next) => {
@@ -61,58 +132,17 @@ export function createAuthRouter(): Router {
             res.sendStatus(403);
             return;
         }
-        const username = process.env['ADMIN_USERNAME'];
-        const hash = process.env['ADMIN_PASSWORD_HASH'];
-        if (!username || !hash) {
-            res.status(503).json({
-                error: 'Configura ADMIN_USERNAME y ADMIN_PASSWORD_HASH en el servidor.',
-            });
+        const check = verifyAdminCredentials(
+            req.body?.username,
+            req.body?.password,
+            resolveClientIp(req),
+        );
+        if (!check.ok) {
+            res.status(check.status).json({ error: check.error });
             return;
         }
-        const client = req.ip || 'unknown';
-        const now = Date.now();
-        for (const [id, expires] of sessions)
-            if (expires <= now) sessions.delete(id);
-        for (const [id, attempt] of attempts)
-            if (attempt.until <= now) attempts.delete(id);
-        const attempt = attempts.get(client) ?? {
-            count: 0,
-            until: now + 15 * 60 * 1000,
-        };
-        if (
-            attempt.count >= 10 ||
-            attempts.size >= 10000 ||
-            sessions.size >= 10000
-        ) {
-            res.status(429).json({
-                error: 'Demasiados intentos. Espera 15 minutos.',
-            });
-            return;
-        }
-        attempt.count++;
-        attempts.set(client, attempt);
-        const [salt, digest] = hash.split(':');
-        const password =
-            typeof req.body?.password === 'string' ? req.body.password : '';
-        if (
-            !salt ||
-            !/^[a-f0-9]{128}$/.test(digest ?? '') ||
-            password.length > 256
-        ) {
-            res.sendStatus(401);
-            return;
-        }
-        const actual = scryptSync(password, salt, 64);
-        const correct = timingSafeEqual(actual, Buffer.from(digest, 'hex'));
-        if (!correct || req.body?.username !== username) {
-            res.status(401).json({
-                error: 'Usuario o contraseña incorrectos.',
-            });
-            return;
-        }
-        attempts.delete(client);
         const token = randomBytes(32).toString('hex');
-        sessions.set(key(token), now + lifetime);
+        sessions.set(key(token), Date.now() + lifetime);
         res.cookie(cookieName, token, {
             httpOnly: true,
             secure: req.secure,

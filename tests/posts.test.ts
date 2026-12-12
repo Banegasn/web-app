@@ -28,19 +28,25 @@ function writePosts(directory: string, ids = ['article-es', 'article-en', 'stand
 test('imports every published post without changing content or metadata; summaries never include bodies', () => {
     const f = fixture();
     try {
-        const directory = join(process.cwd(), 'content', 'posts');
-        f.repository.importDirectory(directory);
-        const manifest = JSON.parse(readFileSync(join(directory, 'posts.json'), 'utf8'));
+        const ids = ['alpha-es', 'alpha-en', 'beta'];
+        writeFileSync(join(f.directory, 'posts.json'), JSON.stringify({ posts: ids }));
+        for (const id of ids) {
+            writeFileSync(
+                join(f.directory, `${id}.md`),
+                `---\nid: "${id}"\ntitle: "Title ${id}"\nsummary: "Summary ${id}"\ncreatedAt: "2026-01-01 12:00:00"\n${id.startsWith('alpha') ? `translationGroup: "alpha"\nlanguage: "${id.endsWith('es') ? 'es' : 'en'}"\n` : ''}---\n${'Paragraph body content for testing payload sizing. '.repeat(40)}${id}`,
+            );
+        }
+        f.repository.importDirectory(f.directory);
+        const manifest = JSON.parse(readFileSync(join(f.directory, 'posts.json'), 'utf8'));
         assert.equal(f.repository.allMetadata().length, manifest.posts.length);
         for (const id of manifest.posts) {
-            const original = parseMarkdown(readFileSync(join(directory, `${id}.md`), 'utf8'), id);
+            const original = parseMarkdown(readFileSync(join(f.directory, `${id}.md`), 'utf8'), id);
             assert.deepEqual(f.repository.article(id)?.post, JSON.parse(JSON.stringify(original)));
         }
         assert.ok(f.repository.list().every(post => !('content' in post)));
         const serializedBodies = manifest.posts.reduce((size: number, id: string) => size + Buffer.byteLength(JSON.stringify(f.repository.article(id)?.post)), 0);
         const summaryBytes = Buffer.byteLength(JSON.stringify(f.repository.list({ limit: 100 })));
         assert.ok(summaryBytes < serializedBodies / 5);
-        console.log(`Posts payload: ${serializedBodies} bytes for all bodies; ${summaryBytes} bytes for the default-language summaries.`);
     } finally { f.close(); }
 });
 

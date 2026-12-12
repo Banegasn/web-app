@@ -64,7 +64,9 @@ export class BlogPostComponent implements OnDestroy {
                 },
                 link(this, args: { href?: string | null; title?: string | null; tokens?: unknown[]; text?: string }): string {
                     const href = args.href || '#';
-                    const text = args.text || href;
+                    const text = args.tokens?.length
+                        ? this.parser.parseInline(args.tokens as never)
+                        : (args.text || href);
                     const titleAttr = args.title ? ` title="${args.title}"` : '';
                     if (href.startsWith('http://') || href.startsWith('https://')) {
                         return `<a href="${href}" target="_blank" rel="noopener noreferrer"${titleAttr}>${text}</a>`;
@@ -88,7 +90,11 @@ export class BlogPostComponent implements OnDestroy {
                 const description = post.summary;
                 const origin = this.getOrigin();
                 const canonicalUrl = origin + this.router.url.split('?')[0].split('#')[0];
-                const imageUrl = post.imageUrl ? `${origin}/${post.imageUrl}` : `${origin}/images/default.jpg`;
+                const imageUrl = post.imageUrl
+                    ? (post.imageUrl.startsWith('http://') || post.imageUrl.startsWith('https://')
+                        ? post.imageUrl
+                        : `${origin}${post.imageUrl.startsWith('/') ? '' : '/'}${post.imageUrl}`)
+                    : `${origin}/images/default.jpg`;
                 const publishedTime = this.toIsoDate(post.createdAt);
                 const modifiedTime = this.toIsoDate(post.updatedAt || post.createdAt) || publishedTime;
                 const keywords = post.keywords || post.tags?.join(', ');

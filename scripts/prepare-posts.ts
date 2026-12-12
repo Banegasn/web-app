@@ -1,26 +1,11 @@
 import { renderSitemap, staticPublicRoutes } from '../server/sitemap';
 import { writeFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { PostsRepository } from '../server/posts-repository';
 
-const repository = new PostsRepository(
-    join(process.cwd(), '.data', 'posts-build.sqlite'),
+// Posts live exclusively in SQLite (runtime SSR + dynamic /sitemap.xml).
+// Only static routes are prerendered at build time.
+const baseUrl = process.env['BASE_URL'] || 'https://banegasn.dev';
+writeFileSync('public/sitemap.xml', renderSitemap([], baseUrl));
+writeFileSync('prerender-routes.txt', staticPublicRoutes.join('\n') + '\n');
+console.log(
+    `Generated static prerender routes (${staticPublicRoutes.length}) and baseline sitemap.`,
 );
-try {
-    repository.importDirectory(join(process.cwd(), 'content', 'posts'));
-    const posts = repository.allMetadata();
-    const baseUrl = process.env['BASE_URL'] || 'https://banegasn.dev';
-    const staticRoutes = staticPublicRoutes;
-    writeFileSync('public/sitemap.xml', renderSitemap(posts, baseUrl));
-    writeFileSync(
-        'prerender-routes.txt',
-        [...staticRoutes, ...posts.map((post) => `/blog/${post.id}`)].join(
-            '\n',
-        ) + '\n',
-    );
-    console.log(
-        `Imported ${posts.length} posts into SQLite and generated sitemap/prerender routes.`,
-    );
-} finally {
-    repository.close();
-}

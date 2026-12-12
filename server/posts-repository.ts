@@ -282,6 +282,72 @@ export class PostsRepository {
             .all();
     }
 
+    promoteAllToManaged(): void {
+        this.transaction(() => {
+            this.database.exec(`
+                INSERT OR IGNORE INTO managed_posts (id, revision)
+                SELECT id, 1 FROM posts WHERE active = 1
+            `);
+        });
+    }
+
+    syncRemotePost(post: Post, published: boolean): void {
+        this.transaction(() => {
+            const { content, ...metadata } = post;
+            this.database
+                .prepare(
+                    `INSERT INTO posts (id, metadata, title, content, created_at, language, translation_group, position, hash, active)
+                VALUES (?, ?, ?, ?, ?, ?, ?, -1, 'synced', ?)
+                ON CONFLICT(id) DO UPDATE SET metadata=excluded.metadata, title=excluded.title, content=excluded.content,
+                created_at=excluded.created_at, language=excluded.language, translation_group=excluded.translation_group, active=excluded.active`,
+                )
+                .run(
+                    post.id,
+                    JSON.stringify(metadata),
+                    post.title,
+                    content,
+                    new Date(post.createdAt).toISOString(),
+                    post.language || null,
+                    post.translationGroup || null,
+                    published ? 1 : 0,
+                );
+            this.database
+                .prepare(
+                    `INSERT OR IGNORE INTO managed_posts (id, revision) VALUES (?, 1)`,
+                )
+                .run(post.id);
+        });
+        this.contentVersion++;
+    }
+
+    setPublished(id: string, published: boolean, revision: number): object {
+        const existing = this.adminArticle(id) as
+            | (Post & { published: boolean; revision: number })
+            | undefined;
+        if (!existing) throw new Error('NOT_FOUND');
+        if (published && (!existing.title?.trim() || !existing.summary?.trim() || !existing.content?.trim())) {
+            throw new Error('INCOMPLETE');
+        }
+        return this.save(
+            {
+                id: existing.id,
+                title: existing.title,
+                summary: existing.summary,
+                content: existing.content,
+                createdAt: existing.createdAt,
+                imageUrl: existing.imageUrl,
+                author: existing.author,
+                seoTitle: existing.seoTitle,
+                tags: existing.tags,
+                keywords: existing.keywords,
+                language: existing.language,
+                translationGroup: existing.translationGroup,
+            },
+            published,
+            revision,
+        );
+    }
+
     close(): void {
         this.database.close();
     }

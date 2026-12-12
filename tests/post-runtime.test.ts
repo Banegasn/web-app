@@ -76,14 +76,18 @@ test(
             assert.equal((await save(post)).status, 200);
             for (const path of [
                 '/blog/runtime-cms',
-                '/blog/introduction',
+                '/blog',
                 '/blog/runtime-cms',
             ]) {
                 const response = await fetch(base + path);
                 assert.equal(response.status, 200);
+                assert.match(
+                    response.headers.get('cache-control') || '',
+                    /s-maxage=300/,
+                );
                 const html = await response.text();
-                assert.match(html, /<app-blog-post/);
                 if (path.endsWith('runtime-cms')) {
+                    assert.match(html, /<app-blog-post/);
                     assert.match(
                         html,
                         /<title>Runtime CMS title \| banegasn.dev/,

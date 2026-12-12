@@ -6,8 +6,12 @@ import type { Post } from '../src/app/models/post.model';
 import { MAX_ARCHIVE_BYTES } from '../src/app/admin/studio/import/post-archive.models';
 import { inspectPostArchive, PostArchiveError } from './post-archive';
 import { imageType } from './media-type';
+import type { McpOAuthStore } from './mcp-oauth';
 
-export function createAdminRouter(posts: PostsRepository): Router {
+export function createAdminRouter(
+    posts: PostsRepository,
+    mcpOAuth?: McpOAuthStore,
+): Router {
     const router = Router();
     router.use(requireAdmin);
     for (const review of [true, false]) {
@@ -139,6 +143,15 @@ export function createAdminRouter(posts: PostsRepository): Router {
             res.status(201).json({ url: `/api/media/${id}` });
         },
     );
+    if (mcpOAuth) {
+        router.get('/oauth/tokens', (_req, res) =>
+            res.json(mcpOAuth.listActiveTokens()),
+        );
+        router.delete('/oauth/tokens/:id', (req, res) => {
+            const ok = mcpOAuth.revokeById(req.params['id']);
+            res.sendStatus(ok ? 204 : 404);
+        });
+    }
     return router;
 }
 export function createMediaRouter(posts: PostsRepository): Router {

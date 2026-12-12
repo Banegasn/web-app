@@ -12,13 +12,13 @@
     "start": "node dist/banegasn/server/server.mjs",
     "lint": "ng lint",
     "test:seo": "tsx --test tests/seo-analyzer.test.ts tests/seo-score.test.ts tests/seo-agent-prompt.test.ts",
-    "postbuild": "tsx scripts/package-posts.ts",
     "predev": "tsx scripts/prepare-posts.ts",
     "admin:password": "tsx scripts/admin-password.ts",
+    "db:pull": "tsx scripts/sync-prod-db.ts",
     "test:runtime": "tsx --test tests/post-runtime.test.ts",
     "test:admin": "tsx --test tests/admin.test.ts tests/post-editor-store.test.ts tests/post-import.test.ts tests/post-archive.test.ts",
     "test:posts": "tsx --test tests/posts.test.ts tests/posts-service.test.ts",
-    "migrate:posts": "tsx scripts/migrate-posts.ts"
+    "test:mcp": "tsx --test tests/mcp-oauth.test.ts"
   },
   "private": true,
   "engines": {

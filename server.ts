@@ -3,8 +3,10 @@ import { CommonEngine } from '@angular/ssr/node';
 import bootstrap from './server/runtime-bootstrap';
 import { useRuntimePosts } from './server/posts-source';
 import { readFileSync } from 'node:fs';
-import { createAuthRouter } from './server/admin-auth';
+import { adminRequestIsAuthorized, createAuthRouter } from './server/admin-auth';
 import { createAdminRouter, createMediaRouter } from './server/admin';
+import { createMcpOAuthRouter, McpOAuthStore } from './server/mcp-oauth';
+import { createMcpRouter } from './server/mcp-server';
 import express from 'express';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -43,10 +45,14 @@ export function app(): express.Express {
         next();
     });
 
-    const posts = new PostsRepository(commentsDatabasePath());
-    posts.importDatabase(join(serverDistFolder, 'posts.sqlite'));
+    const dbPath = commentsDatabasePath();
+    const posts = new PostsRepository(dbPath);
+    posts.promoteAllToManaged();
+    const mcpOAuth = new McpOAuthStore(dbPath);
+    server.use(createMcpOAuthRouter(mcpOAuth));
+    server.use('/mcp', createMcpRouter(posts, mcpOAuth));
     server.use('/api/auth', createAuthRouter());
-    server.use('/api/admin', createAdminRouter(posts));
+    server.use('/api/admin', createAdminRouter(posts, mcpOAuth));
     server.use('/api/media', createMediaRouter(posts));
     server.use('/api/posts', createPostsRouter(posts));
 
@@ -62,7 +68,10 @@ export function app(): express.Express {
     const rendered = new Map<string, Promise<string>>();
     let renderedVersion = posts.contentVersion;
     server.get('/sitemap.xml', (_req, res) => {
-        res.type('application/xml').setHeader('Cache-Control', 'no-cache');
+        res.type('application/xml').setHeader(
+            'Cache-Control',
+            'public, max-age=300, s-maxage=600, stale-while-revalidate=3600',
+        );
         res.send(renderSitemap(posts.allMetadata()));
     });
     server.get(['/', '/blog', '/blog/:id'], (req, res, next) => {
@@ -71,7 +80,22 @@ export function app(): express.Express {
             res.send(shell);
             return;
         }
-        res.setHeader('Cache-Control', 'no-store');
+        const isAdmin = adminRequestIsAuthorized(req);
+        if (isAdmin) {
+            res.setHeader('Cache-Control', 'no-store, private');
+        } else {
+            const etag = `W/"html-v${posts.contentVersion}-${req.path}"`;
+            res.setHeader(
+                'Cache-Control',
+                'public, max-age=60, s-maxage=300, stale-while-revalidate=86400',
+            );
+            res.setHeader('Vary', 'Accept-Encoding');
+            res.setHeader('ETag', etag);
+            if (req.headers['if-none-match'] === etag) {
+                res.status(304).end();
+                return;
+            }
+        }
         if (renderedVersion !== posts.contentVersion) {
             rendered.clear();
             renderedVersion = posts.contentVersion;
