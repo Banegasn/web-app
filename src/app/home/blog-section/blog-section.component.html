@@ -1,32 +1,73 @@
-<section class="w-full max-w-7xl mx-auto py-24 px-6">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-        <div class="max-w-xl">
-            <h2 class="text-3xl md:text-4xl font-extrabold font-display tracking-tight text-slate-900 mb-4">
-                Latest from the <span class="text-gradient">blog</span>
-            </h2>
-            <p class="text-slate-500 text-lg">
-                Thoughts on software development, full-stack architecture, and the ever-changing landscape of web technologies.
-            </p>
+<section id="latest-writing" class="blog-section scroll-mt-20" aria-labelledby="latest-blog-heading">
+    <div class="ds-container">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div class="max-w-xl">
+                <span class="ds-eyebrow mb-2.5">Latest Writing</span>
+                <h2 id="latest-blog-heading" class="ds-heading text-3xl md:text-4xl mb-3">
+                    From the blog
+                </h2>
+                <p class="ds-lead text-base md:text-lg m-0">
+                    Field notes on software architecture, AI engineering, and building fast, maintainable web apps.
+                </p>
+            </div>
+            <a routerLink="/blog" class="ds-btn ds-btn--secondary self-start md:self-auto">
+                <span>View all articles</span>
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
         </div>
-        <a routerLink="/blog" class="text-sm font-bold text-primary-600 hover:text-primary-700 flex items-center group">
-            VIEW ALL POSTS 
-            <svg class="w-4 h-4 ml-1 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-            </svg>
-        </a>
-    </div>
 
-    @if(posts(); as posts) {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @for(post of posts; track post.id) {
-                <app-blog-post-card [post]="post" class="animate-slide-up" [style.animation-delay]="0.1 * $index + 's'" />
+        @if (posts(); as posts) {
+            @if (posts.length) {
+                @let featured = posts[0];
+                <a [routerLink]="['/blog', featured.id]" class="featured-card ds-card ds-card--interactive group">
+                    <div class="featured-media">
+                        @if (featured.imageUrl) {
+                            <img [src]="featured.imageUrl" [alt]="featured.title" decoding="async" class="featured-image" />
+                        }
+                    </div>
+                    <div class="featured-body">
+                        <div class="featured-meta">
+                            <span class="ds-badge ds-badge--accent">Latest</span>
+                            <time [attr.datetime]="featured.createdAt | date:'yyyy-MM-dd'">
+                                {{ featured.createdAt | date:'longDate' }}
+                            </time>
+                            @if (featured.tags?.[0]; as tag) {
+                                <span class="opacity-40" aria-hidden="true">·</span>
+                                <span class="featured-tag">{{ tag }}</span>
+                            }
+                        </div>
+
+                        <h3 class="featured-title">{{ featured.title }}</h3>
+                        <p class="featured-summary">{{ featured.summary }}</p>
+
+                        <div class="featured-cta">
+                            <span>Read article</span>
+                            <svg class="w-4 h-4 featured-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </div>
+                    </div>
+                </a>
+
+                @if (posts.length > 1) {
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        @for (post of posts.slice(1); track post.id) {
+                            <app-blog-post-card [post]="post" />
+                        }
+                    </div>
+                }
             }
-        </div>
-    } @else {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            @for(i of [1, 2, 3]; track i) {
-                <div class="aspect-[16/9] bg-slate-100 rounded-2xl animate-pulse"></div>
-            }
-        </div>
-    }
+        } @else {
+            <div class="space-y-6" aria-busy="true" aria-label="Loading latest articles">
+                <div class="ds-card h-80 animate-pulse bg-surface-subtle"></div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    @for (i of [1, 2]; track i) {
+                        <div class="ds-card h-72 animate-pulse bg-surface-subtle"></div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
 </section>

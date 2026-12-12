@@ -1,83 +1,121 @@
 <main class="seo-page">
-    <header>
+    <header class="seo-header">
         <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <a [routerLink]="articlePath">{{ copy.back }}</a>
-            <nav aria-label="Language / Idioma" class="flex gap-2 text-sm">
-                <a routerLink="/tools/seo" lang="es" hreflang="es" [attr.aria-current]="language === 'es' ? 'page' : null" class="rounded-lg px-3 py-2" [class.bg-blue-50]="language === 'es'">Español</a>
-                <a routerLink="/tools/seo/en" lang="en" hreflang="en" [attr.aria-current]="language === 'en' ? 'page' : null" class="rounded-lg px-3 py-2" [class.bg-blue-50]="language === 'en'">English</a>
+            <a [routerLink]="articlePath" class="ds-back-link">{{ copy.back }}</a>
+            <nav aria-label="Language / Idioma" class="ds-lang-switch">
+                <a routerLink="/tools/seo" lang="es" hreflang="es"
+                    [attr.aria-current]="language === 'es' ? 'page' : null"
+                    class="ds-lang-pill" [class.is-active]="language === 'es'">Español</a>
+                <a routerLink="/tools/seo/en" lang="en" hreflang="en"
+                    [attr.aria-current]="language === 'en' ? 'page' : null"
+                    class="ds-lang-pill" [class.is-active]="language === 'en'">English</a>
             </nav>
         </div>
-        <p class="eyebrow">{{ copy.eyebrow }}</p>
-        <h1>{{ copy.heading }}</h1>
-        <p class="max-w-2xl text-lg">{{ copy.intro }}</p>
+        <p class="ds-eyebrow">{{ copy.eyebrow }}</p>
+        <h1 class="ds-display seo-title">{{ copy.heading }}</h1>
+        <p class="ds-lead max-w-2xl text-base md:text-lg">{{ copy.intro }}</p>
     </header>
 
-    <section class="panel" aria-labelledby="input-title">
+    <section class="panel ds-surface" aria-labelledby="input-title">
         <h2 id="input-title">{{ copy.inputTitle }}</h2>
         <p>{{ copy.inputHelp }}</p>
         <form (ngSubmit)="analyze()">
             <div class="grid sm:grid-cols-2 gap-5 my-6">
-                <div><label for="page-url">{{ copy.urlLabel }} <span>{{ copy.optional }}</span></label>
-                    <input #urlInput id="page-url" name="pageUrl" type="url" maxlength="2048" placeholder="https://example.com/page" [ngModel]="pageUrl()" (ngModelChange)="pageUrl.set($event); report.set(null)" />
-                    <small>{{ copy.urlHelp }}</small></div>
-                <div><label for="query">{{ copy.queryLabel }} <span>{{ copy.optional }}</span></label>
-                    <input id="query" name="query" maxlength="200" [placeholder]="copy.queryPlaceholder" [ngModel]="query()" (ngModelChange)="query.set($event); report.set(null)" />
-                    <small>{{ copy.queryHelp }}</small></div>
+                <div>
+                    <label for="page-url">{{ copy.urlLabel }} <span>{{ copy.optional }}</span></label>
+                    <input #urlInput id="page-url" name="pageUrl" type="url" maxlength="2048"
+                        placeholder="https://example.com/page"
+                        [ngModel]="pageUrl()" (ngModelChange)="pageUrl.set($event); report.set(null)" />
+                    <small>{{ copy.urlHelp }}</small>
+                </div>
+                <div>
+                    <label for="query">{{ copy.queryLabel }} <span>{{ copy.optional }}</span></label>
+                    <input id="query" name="query" maxlength="200" [placeholder]="copy.queryPlaceholder"
+                        [ngModel]="query()" (ngModelChange)="query.set($event); report.set(null)" />
+                    <small>{{ copy.queryHelp }}</small>
+                </div>
             </div>
             <label for="source">{{ copy.htmlLabel }}</label>
-            <textarea id="source" name="html" rows="8" maxlength="512000" spellcheck="false" placeholder="<!doctype html>…" [ngModel]="html()" (ngModelChange)="html.set($event); report.set(null)" aria-describedby="limits" required></textarea>
-            <div class="flex flex-wrap gap-3 mt-5 mb-6">
-                <button type="submit" [disabled]="busy() || !html().trim()">{{ copy.analyze }}</button>
-                <button type="button" class="secondary" (click)="sample()" [disabled]="busy()">{{ copy.sample }}</button>
-                <button type="button" class="secondary" (click)="clear()" [disabled]="busy()">{{ copy.clear }}</button>
+            <textarea id="source" name="html" rows="8" maxlength="512000" spellcheck="false"
+                placeholder="<!doctype html>…" [ngModel]="html()"
+                (ngModelChange)="html.set($event); report.set(null)" aria-describedby="limits" required></textarea>
+            <div class="flex flex-wrap items-center gap-3 mt-5 mb-6">
+                <button type="submit" class="ds-btn ds-btn--accent ds-btn--sm" [disabled]="busy() || !html().trim()">{{ copy.analyze }}</button>
+                <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" (click)="sample()" [disabled]="busy()">{{ copy.sample }}</button>
+                <button type="button" class="ds-btn ds-btn--ghost ds-btn--sm" (click)="clear()" [disabled]="busy()">{{ copy.clear }}</button>
             </div>
-            <label for="html-file">{{ copy.file }}</label>
-            <input id="html-file" type="file" accept=".html,.htm,text/html" (change)="loadFile($event)" [disabled]="busy()" />
+
+            <div class="file-upload-row">
+                <label for="html-file" class="file-upload-trigger">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+                    </svg>
+                    <span>{{ copy.file }}</span>
+                </label>
+                <input id="html-file" class="sr-only" type="file" accept=".html,.htm,text/html"
+                    (change)="loadFile($event)" [disabled]="busy()" />
+            </div>
+
             <p class="note">{{ copy.privacy }}</p>
             <details class="note"><summary class="cursor-pointer">{{ copy.limitsTitle }}</summary><p id="limits">{{ copy.limits }}</p></details>
         </form>
         @if (busy()) { <p role="status">{{ copy.reading }}</p> }
-        @if (error()) { <p class="text-red-700 bg-red-50 p-3 rounded-lg" role="alert">{{ error() }}</p> }
+        @if (error()) { <p class="alert-error" role="alert">{{ error() }}</p> }
     </section>
 
     @if (report(); as result) {
         @if (score(); as diagnosis) {
-            <section class="panel" aria-labelledby="report-title">
+            <section class="panel ds-surface" aria-labelledby="report-title">
                 <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-                    <h2 #resultTitle id="report-title" tabindex="-1" class="scroll-mt-24">{{ copy.reportTitle }}</h2>
-                    <button type="button" class="secondary" (click)="download()">{{ copy.download }}</button>
+                    <h2 #resultTitle id="report-title" tabindex="-1" class="scroll-mt-24 m-0">{{ copy.reportTitle }}</h2>
+                    <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" (click)="download()">{{ copy.download }}</button>
                 </div>
-                <div class="rounded-2xl bg-slate-950 p-6 md:p-8 grid sm:grid-cols-[auto_1fr] gap-8 items-center">
-                    <div class="relative w-48 h-48 mx-auto" role="meter" [attr.aria-label]="copy.globalScore" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="diagnosis.overall" [attr.aria-valuetext]="(diagnosis.overall ?? copy.noData) + '/100; ' + copy.coverage + ' ' + diagnosis.coverage + '%'">
+                <div class="score-hero">
+                    <div class="relative w-44 h-44 mx-auto" role="meter" [attr.aria-label]="copy.globalScore"
+                        aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="diagnosis.overall"
+                        [attr.aria-valuetext]="(diagnosis.overall ?? copy.noData) + '/100; ' + copy.coverage + ' ' + diagnosis.coverage + '%'">
                         <svg viewBox="0 0 160 160" class="w-full h-full -rotate-90" aria-hidden="true">
-                            <circle cx="80" cy="80" r="66" fill="none" stroke="#263348" stroke-width="12" />
-                            <circle cx="80" cy="80" r="66" fill="none" [attr.stroke]="diagnosis.blocked ? '#f87171' : scoreColor(diagnosis.overall)" stroke-width="12" stroke-linecap="round" pathLength="100" [attr.stroke-dasharray]="(diagnosis.overall ?? 0) + ' 100'" />
+                            <circle cx="80" cy="80" r="66" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="11" />
+                            <circle cx="80" cy="80" r="66" fill="none" [attr.stroke]="diagnosis.blocked ? '#f87171' : scoreColor(diagnosis.overall)"
+                                stroke-width="11" stroke-linecap="round" pathLength="100"
+                                [attr.stroke-dasharray]="(diagnosis.overall ?? 0) + ' 100'" />
                         </svg>
-                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white" aria-hidden="true"><strong class="text-5xl tracking-tight">{{ diagnosis.overall ?? '—' }}</strong><span class="text-sm text-slate-400">/ 100</span></div>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-white" aria-hidden="true">
+                            <strong class="font-display text-5xl tracking-tight">{{ diagnosis.overall ?? '—' }}</strong>
+                            <span class="font-mono text-xs text-slate-400">/ 100</span>
+                        </div>
                     </div>
                     <div>
-                        <span class="text-xs font-bold uppercase tracking-widest text-blue-300">{{ copy.globalScore }}</span>
-                        <h3 class="text-2xl text-white mt-3">{{ diagnosis.coverage === 100 ? copy.fullScore : copy.partialScore }}</h3>
-                        <p class="!text-slate-300 text-sm">{{ copy.scoreHelp }}</p>
-                        <div class="flex items-center justify-between text-sm text-white mt-5 mb-2"><span>{{ copy.coverage }}</span><strong>{{ diagnosis.coverage }}%</strong></div>
+                        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-blue-300">{{ copy.globalScore }}</span>
+                        <h3 class="font-display text-2xl text-white! mt-2 mb-1">{{ diagnosis.coverage === 100 ? copy.fullScore : copy.partialScore }}</h3>
+                        <p class="text-slate-300! text-sm">{{ copy.scoreHelp }}</p>
+                        <div class="flex items-center justify-between text-sm text-white mt-5 mb-2">
+                            <span>{{ copy.coverage }}</span>
+                            <strong class="font-mono">{{ diagnosis.coverage }}%</strong>
+                        </div>
                         <progress class="score-progress" max="100" [value]="diagnosis.coverage" [attr.aria-label]="copy.coverage" style="--meter-color:#60a5fa"></progress>
-                        <p class="!text-slate-400 text-xs">{{ copy.coverageHelp }}</p>
+                        <p class="text-slate-400! text-xs">{{ copy.coverageHelp }}</p>
                     </div>
                 </div>
                 @if (diagnosis.blocked) {
-                    <div class="mt-5 rounded-xl border border-red-200 bg-red-50 p-5" role="alert"><strong class="text-red-800">{{ copy.blocked }}</strong><p>{{ copy.blockedHelp }}</p></div>
+                    <div class="alert-error mt-5" role="alert"><strong>{{ copy.blocked }}</strong><p>{{ copy.blockedHelp }}</p></div>
                 }
                 <div class="grid sm:grid-cols-2 gap-4 mt-6">
                     @for (area of diagnosis.areas; track area.id) {
-                        <div class="rounded-xl border border-slate-200 p-5 min-w-0">
-                            <div class="flex items-start justify-between gap-3"><h3>{{ area.label }}</h3><strong class="text-2xl" [style.color]="scoreColor(area.score)">{{ area.score ?? '—' }}<span class="text-xs text-slate-400">/100</span></strong></div>
-                            @if (area.score !== null) { <progress class="score-progress my-3" max="100" [value]="area.score" [attr.aria-label]="area.label" [style.--meter-color]="scoreColor(area.score)"></progress> }
+                        <div class="area-card">
+                            <div class="flex items-start justify-between gap-3">
+                                <h3>{{ area.label }}</h3>
+                                <strong class="font-display text-2xl" [style.color]="scoreColor(area.score)">{{ area.score ?? '—' }}<span class="font-mono text-xs text-ink-muted">/100</span></strong>
+                            </div>
+                            @if (area.score !== null) {
+                                <progress class="score-progress my-3" max="100" [value]="area.score" [attr.aria-label]="area.label" [style.--meter-color]="scoreColor(area.score)"></progress>
+                            }
                             <small>{{ copy.coverage }}: {{ area.coverage }}%</small>
                             <details class="mt-4">
-                                <summary class="cursor-pointer text-sm font-semibold text-blue-700">{{ copy.areaDetails }}</summary>
+                                <summary class="cursor-pointer text-sm font-semibold text-accent">{{ copy.areaDetails }}</summary>
                                 @for (criterion of area.criteria; track criterion.id) {
-                                    <div class="mt-4 border-t border-slate-100 pt-4">
-                                        <strong class="text-sm">{{ criterion.label }}</strong>
+                                    <div class="mt-4 border-t border-line-subtle pt-4">
+                                        <strong class="text-sm text-ink">{{ criterion.label }}</strong>
                                         <small>{{ copy.weight }}: {{ criterion.weight }} · {{ criterion.ratio === null ? copy.notMeasured : (criterion.ratio === 1 ? copy.passed : copy.improve) + ' (' + (criterion.ratio * 100).toFixed(0) + '%)' }}</small>
                                         <p class="text-sm">{{ criterion.evidence }}</p>
                                         @if (criterion.ratio !== 1) { <p class="text-sm"><strong>{{ copy.action }}:</strong> {{ criterion.action }}</p> }
@@ -87,33 +125,73 @@
                         </div>
                     }
                 </div>
-                <details class="mt-6 rounded-xl bg-slate-50 p-5"><summary class="cursor-pointer font-semibold">{{ copy.methodology }}</summary><p>{{ copy.methodologyText }}</p><p>{{ copy.methodologyLimits }}</p></details>
-                <aside class="mt-5 border-t border-slate-100 pt-5"><h3>{{ copy.unavailable }}</h3><p class="text-sm">{{ copy.unavailableText }}</p></aside>
+                <details class="mt-6 rounded-xl bg-surface-subtle border border-line-subtle p-5">
+                    <summary class="cursor-pointer font-semibold text-ink">{{ copy.methodology }}</summary>
+                    <p>{{ copy.methodologyText }}</p>
+                    <p>{{ copy.methodologyLimits }}</p>
+                </details>
+                <aside class="mt-5 border-t border-line-subtle pt-5">
+                    <h3>{{ copy.unavailable }}</h3>
+                    <p class="text-sm">{{ copy.unavailableText }}</p>
+                </aside>
             </section>
         }
         @if (agentPlan(); as plan) {
-            <section class="panel" aria-labelledby="agent-title">
+            <section class="panel ds-surface" aria-labelledby="agent-title">
                 <h2 id="agent-title">{{ copy.agentTitle }}</h2>
                 <p>{{ copy.agentHelp }}</p>
-                <div class="flex flex-wrap gap-5 text-sm text-slate-600 my-5"><span>{{ copy.actionCount }}: <strong>{{ plan.actions.length }}</strong></span><span>{{ copy.missingCount }}: <strong>{{ plan.missingInputs.length }}</strong></span></div>
+                <div class="flex flex-wrap gap-5 text-sm text-ink-secondary my-5">
+                    <span>{{ copy.actionCount }}: <strong class="text-ink">{{ plan.actions.length }}</strong></span>
+                    <span>{{ copy.missingCount }}: <strong class="text-ink">{{ plan.missingInputs.length }}</strong></span>
+                </div>
                 @if (!plan.actions.length) { <p class="note">{{ copy.noAgentActions }}</p> }
-                <div class="flex flex-wrap gap-3 my-5"><button type="button" (click)="copyAgentPrompt()" [disabled]="copyBusy()">{{ copy.copyPrompt }}</button><button type="button" class="secondary" (click)="downloadAgentPrompt()">{{ copy.downloadPrompt }}</button></div>
+                <div class="flex flex-wrap gap-3 my-5">
+                    <button type="button" class="ds-btn ds-btn--accent ds-btn--sm" (click)="copyAgentPrompt()" [disabled]="copyBusy()">{{ copy.copyPrompt }}</button>
+                    <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" (click)="downloadAgentPrompt()">{{ copy.downloadPrompt }}</button>
+                </div>
                 <p class="text-sm" role="status">{{ copyMessage() }}</p>
-                <details class="mt-5" [open]="promptExpanded()"><summary class="cursor-pointer text-sm font-semibold text-slate-600">{{ copy.previewPrompt }}</summary><label for="agent-prompt" class="mt-4">{{ copy.promptLabel }}</label><textarea #promptInput id="agent-prompt" rows="10" readonly spellcheck="false" [value]="plan.prompt"></textarea></details>
+                <details class="mt-5" [open]="promptExpanded()">
+                    <summary class="cursor-pointer text-sm font-semibold text-ink-secondary">{{ copy.previewPrompt }}</summary>
+                    <label for="agent-prompt" class="mt-4">{{ copy.promptLabel }}</label>
+                    <textarea #promptInput id="agent-prompt" rows="10" readonly spellcheck="false" [value]="plan.prompt"></textarea>
+                </details>
             </section>
         }
-        <section class="panel" [attr.aria-label]="copy.facts">
+        <section class="panel ds-surface" [attr.aria-label]="copy.facts">
             <h2>{{ copy.facts }}</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6 [&>div]:bg-slate-50 [&>div]:rounded-xl [&>div]:p-4 [&_strong]:block [&_strong]:text-2xl [&_span]:text-xs [&_span]:text-slate-500">
+            <div class="facts-grid">
                 <div><strong>{{ result.words }}</strong><span>{{ copy.words }}</span></div>
                 <div><strong>{{ result.headings.length }}</strong><span>{{ copy.h1s }}</span></div>
                 <div><strong>{{ result.internalLinks ?? '—' }}</strong><span>{{ copy.links }}</span></div>
                 <div><strong>{{ result.schemaTypes.length }}</strong><span>{{ copy.schemaTypes }}</span></div>
             </div>
-            <div class="p-5 bg-slate-50 rounded-xl my-6 break-words [&>strong]:text-xl [&>strong]:text-blue-700"><p class="eyebrow">{{ copy.preview }}</p><strong>{{ result.title || copy.missingTitle }}</strong><p>{{ result.description || copy.missingDescription }}</p><small>{{ copy.previewHelp }}</small></div>
+            <div class="serp-preview">
+                <p class="ds-eyebrow m-0 mb-2">{{ copy.preview }}</p>
+                <strong class="serp-title">{{ result.title || copy.missingTitle }}</strong>
+                <p>{{ result.description || copy.missingDescription }}</p>
+                <small>{{ copy.previewHelp }}</small>
+            </div>
             <app-seo-findings [groups]="findingGroups()" [report]="result" [language]="language" (requestUrl)="focusUrl()" />
         </section>
-        <section class="panel manual"><h2>{{ copy.manualTitle }}</h2><p>{{ copy.manualIntro }}</p><ul class="pl-5 [&>li]:my-3 [&>li]:text-slate-600 [&>li]:leading-relaxed"><li>{{ copy.need }}</li><li>{{ copy.original }}</li><li>{{ copy.trust }}</li><li>{{ copy.conversion }}</li></ul><p class="note">{{ copy.demo }}</p></section>
+        <section class="panel ds-surface manual">
+            <h2>{{ copy.manualTitle }}</h2>
+            <p>{{ copy.manualIntro }}</p>
+            <ul class="manual-list">
+                <li>{{ copy.need }}</li>
+                <li>{{ copy.original }}</li>
+                <li>{{ copy.trust }}</li>
+                <li>{{ copy.conversion }}</li>
+            </ul>
+            <p class="note">{{ copy.demo }}</p>
+        </section>
     }
-    <aside class="panel"><h2>{{ copy.external }}</h2><p>{{ copy.externalHelp }}</p><div class="flex flex-wrap gap-5 text-sm"><a href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer">Search Console ↗</a><a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Rich Results Test ↗</a><a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights ↗</a></div></aside>
+    <aside class="panel ds-surface">
+        <h2>{{ copy.external }}</h2>
+        <p>{{ copy.externalHelp }}</p>
+        <div class="flex flex-wrap gap-5 text-sm">
+            <a href="https://search.google.com/search-console/about" target="_blank" rel="noopener noreferrer">Search Console ↗</a>
+            <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener noreferrer">Rich Results Test ↗</a>
+            <a href="https://pagespeed.web.dev/" target="_blank" rel="noopener noreferrer">PageSpeed Insights ↗</a>
+        </div>
+    </aside>
 </main>

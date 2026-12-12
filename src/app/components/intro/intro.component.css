@@ -1,69 +1,234 @@
-.hero {
-    min-height: 80vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 4rem 2rem;
-    text-align: center;
+:host {
+    display: block;
 }
 
-.hero-content {
-    max-width: 800px;
+.hero {
+    position: relative;
+    overflow: clip;
+    padding-block: clamp(5.5rem, 13vh, 9.5rem) clamp(3.5rem, 7vh, 5.5rem);
+    border-block-end: 1px solid var(--border-subtle);
+}
+
+/* Gallery-grade top spotlight — barely perceptible, pure depth */
+.hero-light {
+    position: absolute;
+    inset-block-start: -35%;
+    inset-inline: 10%;
+    block-size: 75%;
+    background: radial-gradient(ellipse 65% 60% at 50% 40%, var(--aura-primary), transparent 72%);
+    opacity: 0.6;
+    pointer-events: none;
+    will-change: transform, opacity;
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 1;
+    max-inline-size: 56rem;
     display: flex;
     flex-direction: column;
     align-items: center;
+    text-align: center;
     gap: 1.5rem;
 }
 
-.badge {
-    padding: 0.5rem 1rem;
-    background: var(--primary-light);
-    color: white;
-    font-size: 0.75rem;
-    font-weight: 700;
+.hero-kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    border-radius: 100px;
+    color: var(--text-muted);
 }
 
 .hero-title {
-    font-family: 'Outfit', sans-serif;
-    font-size: clamp(2.5rem, 8vw, 4.5rem);
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--text-main);
-    letter-spacing: -0.04em;
+    font-size: clamp(2.9rem, 6.8vw, 5.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.042em;
+    margin: 0;
+}
+
+.hero-line-2 {
+    display: block;
+}
+
+.hero-serif {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+    font-size: 1.1em;
+    color: var(--accent-primary);
+    padding-inline: 0.04em;
 }
 
 .hero-subtitle {
-    font-size: 1.25rem;
-    color: var(--text-muted);
-    line-height: 1.6;
-    max-width: 600px;
+    max-inline-size: 36rem;
+    font-size: clamp(1.0625rem, 1.45vw, 1.225rem);
+    line-height: 1.72;
+    color: var(--text-secondary);
+    margin: 0.25rem 0 0;
 }
 
 .hero-actions {
-    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-block-start: 0.85rem;
 }
 
-.btn-primary {
-    display: inline-block;
-    padding: 1rem 2.5rem;
-    background: var(--text-main);
-    color: white;
+.hero-btn {
+    position: relative;
+    overflow: hidden;
+    padding-inline: 1.65rem;
+    min-block-size: 3rem;
+    border-radius: var(--radius-md);
+}
+
+/* Tactile diagonal light-sheen sweep on primary CTA hover */
+.hero-btn::after {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -75%;
+    inline-size: 50%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+    transform: skewX(-18deg);
+    pointer-events: none;
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-btn:hover::after {
+    transform: translateX(340%) skewX(-18deg);
+}
+
+.btn-arrow {
+    transition: transform var(--duration-base) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-btn:hover .btn-arrow {
+    transform: translateX(4px);
+}
+
+.hero-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-secondary);
     text-decoration: none;
-    border-radius: 12px;
-    font-weight: 600;
-    transition: all 0.3s var(--transition);
+    padding-block: 0.25rem;
+    border-block-end: 1px solid var(--border-default);
+    transition: color var(--duration-fast), border-color var(--duration-fast);
 }
 
-.btn-primary:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+.hero-link:hover {
+    color: var(--text-primary);
+    border-color: var(--text-primary);
 }
 
-@media (max-width: 768px) {
-    .hero {
-        min-height: 70vh;
+/* Museum-grade Typographic Craft Ledger */
+.ledger-wrap {
+    position: relative;
+    z-index: 1;
+    margin-block-start: clamp(4.5rem, 9vh, 7rem);
+}
+
+.editorial-ledger {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+    margin: 0;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--border-subtle);
+}
+
+.ledger-item {
+    position: relative;
+    padding-block-start: 0.25rem;
+}
+
+/* Razor-thin accent hairline that glides on hover */
+.ledger-item::before {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(-2rem - 1px);
+    inset-inline: 0;
+    block-size: 1px;
+    background: var(--accent-primary);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ledger-item:hover::before {
+    transform: scaleX(1);
+}
+
+.ledger-item dt {
+    display: flex;
+    align-items: baseline;
+    gap: 0.65rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--text-primary);
+    margin: 0 0 0.5rem;
+}
+
+.ledger-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    color: var(--accent-primary);
+}
+
+.ledger-item dd {
+    margin: 0;
+    font-size: 0.915rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+    transition: color var(--duration-base);
+}
+
+.ledger-item:hover dd {
+    color: var(--text-secondary);
+}
+
+/* Choreographed Editorial Entrance (Compositor-only, respects reduced motion) */
+@media (prefers-reduced-motion: no-preference) {
+    .hero-light {
+        animation: ds-light-breathe 12s ease-in-out infinite alternate;
+    }
+
+    .hero-kicker,
+    .hero-title,
+    .hero-subtitle,
+    .hero-actions,
+    .ledger-item {
+        animation: ds-editorial-rise 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-title { animation-delay: 70ms; }
+    .hero-subtitle { animation-delay: 140ms; }
+    .hero-actions { animation-delay: 210ms; }
+    .ledger-item:nth-child(1) { animation-delay: 270ms; }
+    .ledger-item:nth-child(2) { animation-delay: 330ms; }
+    .ledger-item:nth-child(3) { animation-delay: 390ms; }
+}
+
+@media (max-width: 840px) {
+    .editorial-ledger {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .ledger-item::before {
+        display: none;
     }
 }

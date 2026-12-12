@@ -1,119 +1,71 @@
-@import './app/admin/studio/studio-theme.css';
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@import "./app/admin/studio/studio-theme.css";
+@import "./styles/tokens.css";
+@import "./styles/base.css";
+@import "./styles/components.css";
+@import "./styles/prose.css";
 
-html,
-body {
-    height: 100%;
+/* Tailwind CSS v4 — CSS-First Design System Theme */
+@theme inline {
+    --font-sans: var(--font-sans);
+    --font-display: var(--font-display);
+    --font-mono: var(--font-mono);
+
+    --color-canvas: var(--bg-canvas);
+    --color-surface: var(--bg-surface);
+    --color-surface-elevated: var(--bg-elevated);
+    --color-surface-subtle: var(--bg-subtle);
+    --color-surface-muted: var(--bg-muted);
+
+    --color-ink: var(--text-primary);
+    --color-ink-secondary: var(--text-secondary);
+    --color-ink-muted: var(--text-muted);
+    --color-ink-inverted: var(--text-inverted);
+
+    --color-line-subtle: var(--border-subtle);
+    --color-line: var(--border-default);
+    --color-line-strong: var(--border-strong);
+
+    --color-accent: var(--accent-primary);
+    --color-accent-hover: var(--accent-hover);
+    --color-accent-strong: var(--accent-strong);
+    --color-accent-soft: var(--accent-soft);
+    --color-accent-secondary: var(--accent-secondary);
+
+    --color-primary-50: #eff4ff;
+    --color-primary-100: #dbe6fe;
+    --color-primary-200: #bfd3fe;
+    --color-primary-300: #93b4fd;
+    --color-primary-400: #608efa;
+    --color-primary-500: #3b66ff;
+    --color-primary-600: #2553eb;
+    --color-primary-700: #1d4ed8;
+    --color-primary-800: #1e40af;
+    --color-primary-900: #1e3a8a;
+    --color-primary-950: #172554;
+
+    --shadow-ds-xs: var(--shadow-xs);
+    --shadow-ds-sm: var(--shadow-sm);
+    --shadow-ds-md: var(--shadow-md);
+    --shadow-ds-lg: var(--shadow-lg);
+    --shadow-ds-accent: var(--shadow-accent);
+
+    --animate-fade-in: fadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-slide-up: slideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    --animate-pulse-soft: pulseSoft 2.4s ease-in-out infinite;
 }
 
-
-:root {
-    --primary: #3b66ff;
-    --primary-light: #6b93ff;
-    --primary-dark: #1e3bff;
-    --surface: #ffffff;
-    --background: #f8fafc;
-    --text-main: #0f172a;
-    --text-muted: #64748b;
-    --transition: cubic-bezier(0.4, 0, 0.2, 1);
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
-html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-body {
-    background-color: var(--background);
-    color: var(--text-main);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-}
-
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-    width: 8px;
-}
-
-::-webkit-scrollbar-track {
-    background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 10px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
-}
-
-.glass {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.text-gradient {
-    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-li {
-    list-style-type: disc;
-}
-
-/* Table Styles */
-table {
-    width: 100%;
-    margin: 2rem 0;
-    border-spacing: 0;
-    border-collapse: separate;
-    border-radius: 12px;
-    border: 1px solid #e2e8f0;
-    overflow: hidden;
-    background-color: white;
-}
-
-table th {
-    background-color: #f8fafc;
-    color: #475569;
-    font-weight: 600;
-    padding: 1rem;
-    text-align: left;
-    border-bottom: 1px solid #e2e8f0;
-}
-
-table td {
-    padding: 1rem;
-    color: #1e293b;
-    border-bottom: 1px solid #f1f5f9;
-    font-size: 0.9375rem;
-}
-
-table tr:last-child td {
-    border-bottom: none;
-}
-
-table tbody tr:nth-child(even) {
-    background-color: #f8fafc;
-}
-
-table tbody tr:hover {
-    background-color: #f1f5f9;
-    transition: background-color 0.2s ease;
-}
-
-@media (max-width: 640px) {
-    table {
-        display: block;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
+@keyframes pulseSoft {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.55; transform: scale(0.92); }
 }

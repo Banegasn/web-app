@@ -1,11 +1,2 @@
-.slug-prefix {
-    font-size: 10px;
-    color: #aea5b7;
-    margin-bottom: 6px;
-}
-.view-post {
-    display: block;
-    margin-top: 18px;
-    color: #827098;
-    font-size: 11px;
-}
+.slug-prefix { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); margin-bottom: 6px; }
+.view-post { display: block; margin-top: 16px; color: var(--accent-primary); font-size: 12px; font-weight: 500; }

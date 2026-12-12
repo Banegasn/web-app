@@ -1,45 +1,74 @@
-<div class="max-w-7xl mx-auto py-6 md:py-12 px-6">
-    <div class="mb-8">
-        <h1 class="text-4xl md:text-5xl font-extrabold font-display tracking-tight text-slate-900 mb-6">
-            Articles & <span class="text-gradient">Resources</span>
-        </h1>
-        <p class="text-slate-500 text-lg max-width-2xl mb-8">
-            Deep dives into modern web architecture, performance optimization, and scalable systems.
-        </p>
-        <app-search-bar [search]="search()" (searchChange)="setSearch($event)" />
-    </div>
+<main class="ds-container py-12 md:py-16">
+    <header class="mb-12 flex flex-col gap-6 border-b border-line-subtle pb-10">
+        <div class="max-w-2xl">
+            <span class="ds-eyebrow mb-3">Writing</span>
+            <h1 class="ds-display text-4xl md:text-5xl mb-4">
+                Articles &amp; Resources
+            </h1>
+            <p class="ds-lead text-base md:text-lg m-0">
+                Deep dives into modern web architecture, AI engineering, performance optimization, and scalable systems.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <app-search-bar [search]="search()" (searchChange)="setSearch($event)" />
+            @if (!loading() && !searchError()) {
+                <p class="font-mono text-xs text-ink-muted m-0" aria-live="polite">
+                    {{ filteredPosts().length }} {{ filteredPosts().length === 1 ? 'article' : 'articles' }}
+                </p>
+            }
+        </div>
+    </header>
 
     @if (loading()) {
-        <p class="py-10 text-center text-slate-500" role="status">Loading articles…</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" role="status" aria-label="Loading articles">
+            @for (i of [1, 2, 3, 4, 5, 6]; track i) {
+                <div class="ds-card overflow-hidden animate-pulse">
+                    <div class="aspect-[16/9] bg-surface-subtle"></div>
+                    <div class="p-6 space-y-3">
+                        <div class="h-3 w-24 rounded bg-surface-subtle"></div>
+                        <div class="h-5 w-4/5 rounded bg-surface-subtle"></div>
+                        <div class="h-4 w-full rounded bg-surface-subtle"></div>
+                        <div class="h-4 w-2/3 rounded bg-surface-subtle"></div>
+                    </div>
+                </div>
+            }
+        </div>
     } @else if (searchError()) {
-        <p class="py-10 text-center text-slate-500" role="alert">Could not load articles. Please try again.</p>
-    } @else if(filteredPosts(); as posts) {
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            @for(post of posts; track post.id) {
-                <app-blog-post-card [post]="post" class="animate-fade-in opacity-0" />
+        <div class="ds-surface py-16 px-6 text-center" role="alert">
+            <p class="text-ink-secondary font-medium mb-2">Could not load articles.</p>
+            <p class="text-sm text-ink-muted m-0">Please try again in a moment.</p>
+        </div>
+    } @else if (filteredPosts(); as posts) {
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @for (post of posts; track post.id) {
+                <app-blog-post-card [post]="post" />
             } @empty {
-                <div class="col-span-full py-20 text-center">
-                    <p class="text-slate-400 italic">No articles found matching your criteria.</p>
+                <div class="col-span-full ds-surface py-16 px-6 text-center">
+                    <p class="text-ink font-semibold mb-2">No articles found</p>
+                    <p class="text-sm text-ink-muted mb-6">Try a different keyword or browse all published posts.</p>
+                    @if (search()) {
+                        <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" (click)="setSearch('')">
+                            Clear search
+                        </button>
+                    }
                 </div>
             }
         </div>
     }
 
-    <nav class="mt-10 flex justify-center gap-6" aria-label="Articles pagination">
-        @if (page() > 0) {
-            <button class="text-sm font-bold text-primary-600" [disabled]="loading()" (click)="page.set(page() - 1)">Previous</button>
-        }
-        @if (hasMore()) {
-            <button class="text-sm font-bold text-primary-600" [disabled]="loading()" (click)="page.set(page() + 1)">Next</button>
-        }
-    </nav>
-
-    <div class="mt-20 flex justify-center border-t border-slate-100 pt-10">
-        <a routerLink="/" class="text-sm font-bold text-slate-400 hover:text-primary-600 transition-colors flex items-center">
-            <svg class="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-            </svg>
-            BACK TO HOME
-        </a>
-    </div>
-</div>
+    @if (page() > 0 || hasMore()) {
+        <nav class="mt-12 flex justify-center gap-3" aria-label="Articles pagination">
+            @if (page() > 0) {
+                <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" [disabled]="loading()" (click)="page.set(page() - 1)">
+                    ← Previous
+                </button>
+            }
+            @if (hasMore()) {
+                <button type="button" class="ds-btn ds-btn--secondary ds-btn--sm" [disabled]="loading()" (click)="page.set(page() + 1)">
+                    Next →
+                </button>
+            }
+        </nav>
+    }
+</main>

@@ -30,37 +30,37 @@ interface VoteResponse {
     imports: [FormsModule, NgTemplateOutlet],
     changeDetection: ChangeDetectionStrategy.OnPush,
     template: `
-        <section class="mt-12 border-t border-slate-200 pt-10" aria-labelledby="comments-title">
+        <section class="mt-14 border-t border-line-subtle pt-12" aria-labelledby="comments-title">
             <div class="mb-7 flex flex-wrap items-end justify-between gap-3">
                 <div>
-                    <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.22em] text-primary-600">
+                    <p class="ds-eyebrow mb-2">
                         {{ isSpanish() ? 'Conversación' : 'Discussion' }}
                     </p>
-                    <h2 id="comments-title" class="font-display text-3xl font-extrabold tracking-tight text-slate-900">
+                    <h2 id="comments-title" class="ds-heading text-2xl md:text-3xl m-0">
                         {{ isSpanish() ? 'Comentarios' : 'Comments' }}
                     </h2>
                 </div>
                 @if (!loading()) {
-                    <span class="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold text-slate-500">
+                    <span class="ds-chip">
                         {{ commentCount() }} {{ countLabel() }}
                     </span>
                 }
             </div>
 
-            <form class="rounded-3xl border border-slate-200 bg-slate-50 p-5 md:p-6" (ngSubmit)="submit()">
-                <label class="mb-2 block text-sm font-bold text-slate-800" for="comment-author">
+            <form class="ds-surface p-5 md:p-6" (ngSubmit)="submit()">
+                <label class="mb-2 block text-sm font-semibold text-ink" for="comment-author">
                     {{ isSpanish() ? 'Tu nombre' : 'Your name' }}
                 </label>
                 <input id="comment-author" name="author" type="text" maxlength="60" required autocomplete="name"
                     [(ngModel)]="author"
-                    class="mb-4 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-900 outline-none transition focus:border-primary-400 focus:ring-4 focus:ring-primary-100">
+                    class="ds-input mb-4">
 
-                <label class="mb-2 block text-sm font-bold text-slate-800" for="comment-body">
+                <label class="mb-2 block text-sm font-semibold text-ink" for="comment-body">
                     {{ isSpanish() ? '¿Qué te ha parecido?' : 'What do you think?' }}
                 </label>
-                <textarea id="comment-body" name="body" rows="5" maxlength="1500" required
+                <textarea id="comment-body" name="body" rows="4" maxlength="1500" required
                     [(ngModel)]="body"
-                    class="w-full resize-y rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm leading-6 text-slate-900 outline-none transition focus:border-primary-400 focus:ring-4 focus:ring-primary-100"></textarea>
+                    class="ds-textarea resize-y"></textarea>
 
                 <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                     <label for="comment-website">Website</label>
@@ -68,14 +68,14 @@ interface VoteResponse {
                 </div>
 
                 <div class="mt-4 flex flex-wrap items-center justify-between gap-4">
-                    <p class="text-xs leading-5 text-slate-500">
+                    <p class="text-xs leading-5 text-ink-muted m-0">
                         {{ isSpanish()
                             ? 'Sin cuenta ni email. El comentario será público.'
                             : 'No account or email required. Your comment will be public.' }}
                     </p>
                     <button type="submit"
                         [disabled]="submitting() || author.trim().length < 2 || body.trim().length < 2"
-                        class="rounded-xl bg-slate-900 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:opacity-45">
+                        class="ds-btn ds-btn--primary ds-btn--sm">
                         {{ submitting()
                             ? (isSpanish() ? 'Publicando…' : 'Publishing…')
                             : (isSpanish() ? 'Publicar comentario' : 'Post comment') }}
@@ -83,11 +83,10 @@ interface VoteResponse {
                 </div>
 
                 @if (message()) {
-                    <p class="mt-4 rounded-xl px-4 py-3 text-sm"
-                        [class.bg-emerald-50]="messageType() === 'success'"
-                        [class.text-emerald-700]="messageType() === 'success'"
-                        [class.bg-rose-50]="messageType() === 'error'"
-                        [class.text-rose-700]="messageType() === 'error'" role="status">
+                    <p class="mt-4 rounded-xl px-4 py-3 text-sm font-medium"
+                        [style.background]="messageType() === 'success' ? 'var(--status-success-bg)' : 'var(--status-danger-bg)'"
+                        [style.color]="messageType() === 'success' ? 'var(--status-success-fg)' : 'var(--status-danger-fg)'"
+                        role="status">
                         {{ message() }}
                     </p>
                 }
@@ -95,12 +94,12 @@ interface VoteResponse {
 
             <div class="mt-8" aria-live="polite">
                 @if (loading()) {
-                    <p class="py-6 text-center text-sm text-slate-400">
+                    <p class="py-6 text-center text-sm text-ink-muted">
                         {{ isSpanish() ? 'Cargando comentarios…' : 'Loading comments…' }}
                     </p>
                 } @else if (!comments().length) {
-                    <div class="rounded-2xl border border-dashed border-slate-200 px-5 py-8 text-center">
-                        <p class="text-sm font-semibold text-slate-600">
+                    <div class="rounded-2xl border border-dashed border-line px-5 py-8 text-center">
+                        <p class="text-sm font-medium text-ink-muted m-0">
                             {{ isSpanish()
                                 ? 'Todavía no hay comentarios. Puedes abrir la conversación.'
                                 : 'No comments yet. You can start the conversation.' }}
@@ -116,42 +115,38 @@ interface VoteResponse {
         <ng-template #commentTree let-items>
             <div class="space-y-4">
                 @for (comment of items; track comment.id) {
-                    <article class="rounded-2xl border border-slate-100 bg-white p-4 shadow-sm shadow-slate-900/5 md:p-5">
-                        <header class="mb-3 flex flex-wrap items-center justify-between gap-2">
-                            <span class="font-bold text-slate-900">{{ comment.author }}</span>
-                            <time class="text-xs text-slate-400" [attr.datetime]="comment.createdAt">
+                    <article class="ds-surface p-4 md:p-5">
+                        <header class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                            <span class="font-semibold text-ink">{{ comment.author }}</span>
+                            <time class="font-mono text-xs text-ink-muted" [attr.datetime]="comment.createdAt">
                                 {{ formattedDate(comment.createdAt) }}
                             </time>
                         </header>
-                        <p class="whitespace-pre-wrap break-words text-sm leading-6 text-slate-700">{{ comment.body }}</p>
+                        <p class="whitespace-pre-wrap break-words text-sm leading-6 text-ink-secondary m-0">{{ comment.body }}</p>
 
                         <footer class="mt-4 flex flex-wrap items-center gap-2">
                             <button type="button" (click)="vote(comment, 1)"
                                 [disabled]="votingIds().has(comment.id)"
                                 [attr.aria-pressed]="comment.userVote === 1"
                                 [attr.aria-label]="isSpanish() ? 'Votar a favor' : 'Upvote'"
-                                class="rounded-lg border px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-50"
-                                [class.border-primary-200]="comment.userVote === 1"
-                                [class.bg-primary-50]="comment.userVote === 1"
-                                [class.text-primary-700]="comment.userVote === 1"
-                                [class.border-slate-200]="comment.userVote !== 1"
-                                [class.text-slate-500]="comment.userVote !== 1">
+                                class="rounded-lg border px-2.5 py-1 text-xs font-semibold transition disabled:opacity-50"
+                                [style.border-color]="comment.userVote === 1 ? 'var(--accent-soft-border)' : 'var(--border-default)'"
+                                [style.background]="comment.userVote === 1 ? 'var(--accent-soft)' : 'transparent'"
+                                [style.color]="comment.userVote === 1 ? 'var(--accent-primary)' : 'var(--text-muted)'">
                                 ↑ {{ comment.upvotes }}
                             </button>
                             <button type="button" (click)="vote(comment, -1)"
                                 [disabled]="votingIds().has(comment.id)"
                                 [attr.aria-pressed]="comment.userVote === -1"
                                 [attr.aria-label]="isSpanish() ? 'Votar en contra' : 'Downvote'"
-                                class="rounded-lg border px-2.5 py-1.5 text-xs font-bold transition disabled:opacity-50"
-                                [class.border-rose-200]="comment.userVote === -1"
-                                [class.bg-rose-50]="comment.userVote === -1"
-                                [class.text-rose-700]="comment.userVote === -1"
-                                [class.border-slate-200]="comment.userVote !== -1"
-                                [class.text-slate-500]="comment.userVote !== -1">
+                                class="rounded-lg border px-2.5 py-1 text-xs font-semibold transition disabled:opacity-50"
+                                [style.border-color]="comment.userVote === -1 ? 'var(--status-danger-border)' : 'var(--border-default)'"
+                                [style.background]="comment.userVote === -1 ? 'var(--status-danger-bg)' : 'transparent'"
+                                [style.color]="comment.userVote === -1 ? 'var(--status-danger-fg)' : 'var(--text-muted)'">
                                 ↓ {{ comment.downvotes }}
                             </button>
                             <button type="button" (click)="toggleReply(comment)"
-                                class="ml-1 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
+                                class="ml-1 rounded-lg px-2.5 py-1 text-xs font-semibold text-ink-muted transition hover:bg-surface-subtle hover:text-ink">
                                 {{ replyingToId() === comment.id
                                     ? (isSpanish() ? 'Cancelar' : 'Cancel')
                                     : (isSpanish() ? 'Responder' : 'Reply') }}
@@ -159,8 +154,8 @@ interface VoteResponse {
                         </footer>
 
                         @if (replyingToId() === comment.id) {
-                            <form class="mt-4 rounded-xl bg-slate-50 p-4" (ngSubmit)="submitReply(comment)">
-                                <p class="mb-3 text-xs font-bold text-slate-600">
+                            <form class="mt-4 rounded-xl bg-surface-subtle p-4 border border-line-subtle" (ngSubmit)="submitReply(comment)">
+                                <p class="mb-3 text-xs font-semibold text-ink-secondary">
                                     {{ isSpanish() ? 'Responder a' : 'Reply to' }} {{ comment.author }}
                                 </p>
                                 <label class="sr-only" [attr.for]="'reply-author-' + comment.id">
@@ -169,14 +164,14 @@ interface VoteResponse {
                                 <input [id]="'reply-author-' + comment.id" [name]="'reply-author-' + comment.id"
                                     type="text" maxlength="60" required autocomplete="name"
                                     [placeholder]="isSpanish() ? 'Tu nombre' : 'Your name'" [(ngModel)]="replyAuthor"
-                                    class="mb-3 w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100">
+                                    class="ds-input mb-3 text-sm">
                                 <label class="sr-only" [attr.for]="'reply-body-' + comment.id">
                                     {{ isSpanish() ? 'Tu respuesta' : 'Your reply' }}
                                 </label>
                                 <textarea [id]="'reply-body-' + comment.id" [name]="'reply-body-' + comment.id"
                                     rows="3" maxlength="1500" required
                                     [placeholder]="isSpanish() ? 'Escribe una respuesta…' : 'Write a reply…'" [(ngModel)]="replyBody"
-                                    class="w-full resize-y rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm leading-6 text-slate-900 outline-none focus:border-primary-400 focus:ring-4 focus:ring-primary-100"></textarea>
+                                    class="ds-textarea resize-y text-sm"></textarea>
                                 <div class="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
                                     <label [attr.for]="'reply-website-' + comment.id">Website</label>
                                     <input [id]="'reply-website-' + comment.id" [name]="'reply-website-' + comment.id"
@@ -185,20 +180,20 @@ interface VoteResponse {
                                 <div class="mt-3 flex justify-end">
                                     <button type="submit"
                                         [disabled]="replySubmitting() || replyAuthor.trim().length < 2 || replyBody.trim().length < 2"
-                                        class="rounded-lg bg-slate-900 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-slate-700 disabled:opacity-45">
+                                        class="ds-btn ds-btn--primary ds-btn--sm">
                                         {{ replySubmitting()
                                             ? (isSpanish() ? 'Publicando…' : 'Publishing…')
                                             : (isSpanish() ? 'Publicar respuesta' : 'Post reply') }}
                                     </button>
                                 </div>
                                 @if (replyMessage()) {
-                                    <p class="mt-3 text-xs font-semibold text-rose-700" role="status">{{ replyMessage() }}</p>
+                                    <p class="mt-3 text-xs font-semibold" style="color: var(--status-danger-fg)" role="status">{{ replyMessage() }}</p>
                                 }
                             </form>
                         }
 
                         @if (comment.replies.length) {
-                            <div class="mt-4 border-l-2 border-slate-100 pl-3 md:pl-5">
+                            <div class="mt-4 border-l-2 border-line-subtle pl-3 md:pl-5">
                                 <ng-container [ngTemplateOutlet]="commentTree"
                                     [ngTemplateOutletContext]="{ $implicit: comment.replies }" />
                             </div>

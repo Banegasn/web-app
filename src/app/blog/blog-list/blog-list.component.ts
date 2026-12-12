@@ -4,7 +4,6 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { catchError, map, of, startWith, switchMap, timer } from 'rxjs';
 import { PostsService } from '../../services/posts.service';
 import { Meta, Title } from '@angular/platform-browser';
-import { RouterLink } from '@angular/router';
 import { BlogPostCardComponent } from '../../components/post-card/blog-post-card.component';
 import { SearchBarComponent } from '../../components/search-bar/search-bar.component';
 import { PostSummary } from '../../models/post.model';
@@ -12,7 +11,7 @@ import { PostSummary } from '../../models/post.model';
 @Component({
     selector: 'app-blog-list',
     standalone: true,
-    imports: [BlogPostCardComponent, SearchBarComponent, RouterLink],
+    imports: [BlogPostCardComponent, SearchBarComponent],
     styleUrls: ['./blog-list.component.css'],
     templateUrl: './blog-list.component.html',
     changeDetection: ChangeDetectionStrategy.OnPush

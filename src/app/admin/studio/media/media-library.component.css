@@ -1,38 +1,7 @@
-.media-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 22px;
-}
-.media-grid article {
-    border: 1px solid #e7e3ec;
-    border-radius: 12px;
-    overflow: hidden;
-    background: #fff;
-}
-.media-grid article > img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-    background: #f0edf5;
-}
-.media-grid article > div {
-    padding: 17px;
-    display: grid;
-    gap: 17px;
-}
-.media-grid strong {
-    font-size: 11px;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
-}
-@media (max-width: 1150px) {
-    .media-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-@media (max-width: 520px) {
-    .media-grid {
-        grid-template-columns: 1fr;
-    }
-}
+.media-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.media-grid article { border: 1px solid var(--border-default); border-radius: var(--radius-lg); overflow: hidden; background: var(--bg-surface); box-shadow: var(--shadow-xs); }
+.media-grid article > img { width: 100%; height: 190px; object-fit: cover; background: var(--bg-subtle); }
+.media-grid article > div { padding: 16px; display: grid; gap: 14px; }
+.media-grid strong { font-size: 12px; color: var(--text-primary); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+@media (max-width: 1150px) { .media-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .media-grid { grid-template-columns: 1fr; } }

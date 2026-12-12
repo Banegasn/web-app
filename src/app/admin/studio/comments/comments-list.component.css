@@ -1,12 +1,2 @@
-.comment-search {
-    background: white;
-    max-width: 100%;
-    margin-bottom: 25px;
-}
-.count-pill {
-    font-size: 11px;
-    color: #8e819f;
-    background: #ece8f4;
-    border-radius: 20px;
-    padding: 9px 15px;
-}
+.comment-search { background: var(--bg-surface); max-width: 100%; margin-bottom: 22px; }
+.count-pill { font-family: var(--font-mono); font-size: 11px; color: var(--accent-primary); background: var(--accent-soft); border: 1px solid var(--accent-soft-border); border-radius: var(--radius-full); padding: 7px 14px; }

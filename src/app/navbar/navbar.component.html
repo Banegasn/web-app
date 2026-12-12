@@ -1,20 +1,57 @@
-<nav class="navbar-container glass">
-    <div class="navbar-content">
-        <div class="navbar-brand">
-            <a routerLink="/" class="logo text-gradient">banegasn.dev</a>
-        </div>
-        
-        <div class="navbar-links" [class.is-active]="isMenuOpen">
-            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-item">Home</a>
-            <a routerLink="/blog" routerLinkActive="active" class="nav-item">Blog</a>
-        </div>
+<header class="site-header ds-glass">
+    <div class="header-inner ds-container">
+        <a routerLink="/" class="brand" (click)="closeMenu()">
+            <span class="brand-name">banegasn<span class="brand-tld">.dev</span></span>
+        </a>
 
-        <button class="navbar-toggle" (click)="toggleMenu()" [attr.aria-expanded]="isMenuOpen" aria-label="Toggle navigation">
-            <div class="burger-lines">
-                <span></span>
-                <span></span>
-                <span></span>
+        <div class="header-right">
+            <nav class="site-nav" aria-label="Primary">
+                <ul class="nav-list" [class.is-open]="isMenuOpen()" role="list">
+                    <li>
+                        <a routerLink="/"
+                            routerLinkActive="is-active"
+                            ariaCurrentWhenActive="page"
+                            [routerLinkActiveOptions]="{ exact: true }"
+                            (click)="closeMenu()"
+                            class="nav-link">Home</a>
+                    </li>
+                    <li>
+                        <a routerLink="/blog"
+                            routerLinkActive="is-active"
+                            ariaCurrentWhenActive="page"
+                            (click)="closeMenu()"
+                            class="nav-link">Blog</a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button"
+                    class="icon-btn"
+                    (click)="theme.toggle()"
+                    [attr.aria-label]="theme.activeScheme() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'">
+                    @if (theme.activeScheme() === 'dark') {
+                        <svg class="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    } @else {
+                        <svg class="w-[17px] h-[17px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                    }
+                </button>
+
+                <button type="button"
+                    class="menu-toggle icon-btn"
+                    (click)="toggleMenu()"
+                    [attr.aria-expanded]="isMenuOpen()"
+                    aria-label="Toggle navigation menu">
+                    <span class="burger" [class.is-open]="isMenuOpen()" aria-hidden="true">
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
             </div>
-        </button>
+        </div>
     </div>
-</nav>
+</header>

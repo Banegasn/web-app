@@ -1,1 +1,53 @@
-/* Add any specific styles for the search bar here */
+:host {
+    display: block;
+    max-inline-size: 26rem;
+    inline-size: 100%;
+}
+
+.search-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    inset-inline-start: 0.95rem;
+    inline-size: 1.05rem;
+    block-size: 1.05rem;
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+.search-input {
+    padding-inline-start: 2.65rem;
+    padding-inline-end: 2.5rem;
+}
+
+.search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.clear-btn {
+    position: absolute;
+    inset-inline-end: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 1.85rem;
+    block-size: 1.85rem;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition:
+        color var(--duration-fast) var(--ease-standard),
+        background-color var(--duration-fast) var(--ease-standard);
+}
+
+.clear-btn:hover {
+    color: var(--text-primary);
+    background: var(--bg-subtle);
+}

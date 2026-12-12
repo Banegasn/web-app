@@ -1,3 +1,4 @@
+import { Clipboard } from '@angular/cdk/clipboard';
 import { Dialog } from '@angular/cdk/dialog';
 import { DOCUMENT, DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, Renderer2, SecurityContext, ViewEncapsulation, computed, effect, inject, input, viewChild } from '@angular/core';
@@ -36,6 +37,12 @@ export class BlogPostComponent implements OnDestroy {
     readonly preview = input(false);
     readonly post = computed(() => this.article()?.post);
     readonly translations = computed(() => this.article()?.translations ?? []);
+    readonly readingTimeMinutes = computed(() => {
+        const content = this.post()?.content;
+        if (!content) return 0;
+        const words = content.trim().split(/\s+/).filter(Boolean).length;
+        return Math.max(1, Math.round(words / 220));
+    });
 
     readonly markdownContent = viewChild<ElementRef<HTMLDivElement>>('markdownContent');
 
@@ -48,8 +55,10 @@ export class BlogPostComponent implements OnDestroy {
     private readonly document = inject(DOCUMENT);
     private readonly previousLang = this.document.documentElement.lang;
     private readonly dialog = inject(Dialog);
+    private readonly clipboard = inject(Clipboard);
     private jsonLdScript?: HTMLScriptElement;
     private hreflangLinks: HTMLLinkElement[] = [];
+    private removeContentClickListener?: () => void;
 
     constructor() {
         // Configure marked to use highlight.js for syntax highlighting
@@ -60,7 +69,8 @@ export class BlogPostComponent implements OnDestroy {
                     const lang = args.lang || 'plaintext';
                     const validLanguage = lang && hljs.getLanguage(lang) ? lang : 'plaintext';
                     const highlighted = hljs.highlight(code, { language: validLanguage, ignoreIllegals: true }).value;
-                    return `<pre><code class="hljs language-${validLanguage}">${highlighted}</code></pre>`;
+                    const label = validLanguage === 'plaintext' ? 'text' : validLanguage;
+                    return `<div class="code-block"><div class="code-block-header"><span class="code-block-lang">${label}</span><button type="button" class="code-copy-btn">Copy</button></div><pre><code class="hljs language-${validLanguage}">${highlighted}</code></pre></div>`;
                 },
                 link(this, args: { href?: string | null; title?: string | null; tokens?: unknown[]; text?: string }): string {
                     const href = args.href || '#';
@@ -137,9 +147,29 @@ export class BlogPostComponent implements OnDestroy {
                     this.renderer.setProperty(element, 'innerHTML', this.preview()
                         ? this.sanitizer.sanitize(SecurityContext.HTML, htmlContent) || ''
                         : htmlContent);
+                    this.removeContentClickListener?.();
+                    this.removeContentClickListener = this.renderer.listen(element, 'click', (event: MouseEvent) => this.onContentClick(event));
                 }
             }
         });
+    }
+
+    onContentClick(event: MouseEvent): void {
+        const target = event.target as HTMLElement | null;
+        const button = target?.closest<HTMLButtonElement>('.code-copy-btn');
+        if (!button) return;
+
+        const code = button.closest('.code-block')?.querySelector('pre code')?.textContent ?? '';
+        if (!code) return;
+
+        if (this.clipboard.copy(code)) {
+            button.textContent = 'Copied';
+            button.dataset['copied'] = 'true';
+            setTimeout(() => {
+                button.textContent = 'Copy';
+                delete button.dataset['copied'];
+            }, 1800);
+        }
     }
 
     sharePost(): void {
@@ -251,6 +281,7 @@ export class BlogPostComponent implements OnDestroy {
     }
 
     ngOnDestroy() {
+        this.removeContentClickListener?.();
         if (this.preview()) return;
         this.document.documentElement.lang = this.previousLang;
         // Remove all meta tags when component is destroyed

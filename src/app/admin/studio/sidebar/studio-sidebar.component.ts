@@ -1,9 +1,10 @@
 import { Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { BrandMarkComponent } from '../../../components/brand-mark/brand-mark.component';
 import { StudioSection } from '../data/admin.models';
 @Component({
     selector: 'app-studio-sidebar',
-    imports: [RouterLink],
+    imports: [RouterLink, BrandMarkComponent],
     styleUrl: './studio-sidebar.component.css',
     templateUrl: './studio-sidebar.component.html',
 })

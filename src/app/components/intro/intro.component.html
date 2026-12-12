@@ -1,18 +1,48 @@
-<section class="hero">
-    <div class="hero-content">
-        @defer (on idle) {
-            <span class="badge animate-fade-in opacity-0">Available for projects</span>
-            <h1 class="hero-title animate-slide-up opacity-0">
-                Building digital <br />
-                <span class="text-gradient">experiences</span> that matter.
-            </h1>
-            <p class="hero-subtitle animate-slide-up opacity-0" style="animation-delay: 0.1s">
-                I'm <span class="font-bold text-main">banegasn</span>, a software engineer specializing in crafting
-                modern, high-performance web applications and scalable digital solutions.
-            </p>
-            <div class="hero-actions animate-slide-up opacity-0" style="animation-delay: 0.2s">
-                <a routerLink="/blog" class="btn-primary">View all articles</a>
+<section class="hero" aria-labelledby="hero-heading">
+    <div class="hero-light" aria-hidden="true"></div>
+    <div class="ds-container hero-inner">
+        <p class="hero-kicker">Software Engineering &amp; Digital Craft</p>
+
+        <h1 id="hero-heading" class="hero-title ds-display">
+            Building software that
+            <span class="hero-line-2">
+                feels <em class="hero-serif">effortless</em> and lasts.
+            </span>
+        </h1>
+
+        <p class="hero-subtitle">
+            I'm <strong class="text-ink font-semibold">banegasn</strong> — crafting high-performance web applications,
+            thoughtful developer tools, and practical AI systems.
+        </p>
+
+        <div class="hero-actions">
+            <a routerLink="/blog" class="ds-btn ds-btn--primary hero-btn">
+                <span>Read the blog</span>
+                <svg class="w-4 h-4 btn-arrow" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+            </a>
+            <a href="https://github.com/Banegasn" target="_blank" rel="noopener noreferrer" class="hero-link">
+                <span>GitHub</span>
+                <span aria-hidden="true">↗</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="ds-container ledger-wrap">
+        <dl class="editorial-ledger" aria-label="Areas of craft">
+            <div class="ledger-item">
+                <dt><span class="ledger-num">01</span> Web Architecture</dt>
+                <dd>Fast, resilient TypeScript &amp; Angular applications engineered with obsessive attention to detail.</dd>
             </div>
-        }
+            <div class="ledger-item">
+                <dt><span class="ledger-num">02</span> AI &amp; Agentic Systems</dt>
+                <dd>Practical LLM workflows, local models, MCP integrations, and real-world security research.</dd>
+            </div>
+            <div class="ledger-item">
+                <dt><span class="ledger-num">03</span> Developer Tooling</dt>
+                <dd>Clean, privacy-first utilities and systems designed to remove friction from daily engineering.</dd>
+            </div>
+        </dl>
     </div>
 </section>

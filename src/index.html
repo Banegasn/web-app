@@ -3,22 +3,31 @@
 
 <head>
     <meta charset="utf-8">
-    <title>banegasn.dev - Software Developer</title>
+    <title>banegasn.dev — Software Engineer & Product Builder</title>
     <base href="/">
 
     <!-- Essential Meta Tags -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <script>
+        try {
+            var s = localStorage.getItem('color-scheme');
+            if (s === 'light' || s === 'dark') {
+                document.querySelector('meta[name="color-scheme"]').content = s;
+            }
+        } catch (e) {}
+    </script>
     <meta name="description"
-        content="Banegasn - Professional Software Developer specializing in TypeScript, Node.js, and modern web development. View my projects and technical expertise in building high-performance applications.">
+        content="Banegasn - Software Engineer building modern TypeScript, Angular, Node.js, AI, and high-performance web architectures.">
     <meta name="keywords"
-        content="banegasn, software developer, full-stack developer, typescript, frontend developer, web development, architecture, systems design">
+        content="banegasn, software developer, full-stack developer, typescript, frontend developer, web development, architecture, systems design, AI engineering">
     <meta name="author" content="banegasn">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph / Social Media Meta Tags -->
-    <meta property="og:title" content="banegasn.dev | Software Developer">
+    <meta property="og:title" content="banegasn.dev | Software Engineer & Product Builder">
     <meta property="og:description"
-        content="Professional Software Developer specializing in building modern web applications and scalable architectures. Check out my portfolio and projects.">
+        content="Software Engineer building modern web applications, AI workflows, and scalable architectures.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://banegasn.dev">
     <meta property="og:site_name" content="banegasn.dev">
@@ -27,9 +36,9 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Banegasn | Software Developer">
+    <meta name="twitter:title" content="banegasn.dev | Software Engineer & Product Builder">
     <meta name="twitter:description"
-        content="Professional Software Developer specializing in modern web architecture and high-performance applications">
+        content="Software Engineer specializing in modern web architecture, AI workflows, and high-performance applications.">
     <meta name="twitter:creator" content="@banegasn">
     <meta name="twitter:image" content="https://banegasn.dev/images/welcome.jpg">
 
@@ -47,7 +56,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;800&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap"
         rel="stylesheet">
 
     <!-- Umami Analytics -->
@@ -57,7 +66,6 @@
 </head>
 
 <body>
-
     <app-root></app-root>
 </body>
 

@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { BrandMarkComponent } from '../../../components/brand-mark/brand-mark.component';
 import { AdminSessionService } from '../data/admin-session.service';
 @Component({
     selector: 'app-studio-login',
-    imports: [FormsModule, RouterLink],
+    imports: [FormsModule, RouterLink, BrandMarkComponent],
     styleUrl: './studio-login.component.css',
     templateUrl: './studio-login.component.html',
 })

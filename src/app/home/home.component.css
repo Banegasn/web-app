@@ -1,4 +1,3 @@
-app-intro {
-    min-height: 80vh;
+:host {
     display: block;
 }

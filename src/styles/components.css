@@ -1,0 +1,358 @@
+/* ==========================================================================
+   banegasn.dev — Reusable Design System Primitives
+   Use these classes across pages & components for coherent, scalable UI.
+   ========================================================================== */
+
+/* ── Containers & Rhythm ── */
+    .ds-container {
+        width: 100%;
+        max-inline-size: var(--container-max);
+        margin-inline: auto;
+        padding-inline: clamp(1.25rem, 3vw, 2rem);
+    }
+
+    .ds-container--prose {
+        max-inline-size: var(--container-prose);
+    }
+
+    /* ── Typography ── */
+    .ds-eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--accent-primary);
+    }
+
+    .ds-display {
+        font-family: var(--font-display);
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.06;
+        color: var(--text-primary);
+        text-wrap: balance;
+    }
+
+    .ds-heading {
+        font-family: var(--font-display);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 1.18;
+        color: var(--text-primary);
+        text-wrap: balance;
+    }
+
+    .ds-lead {
+        color: var(--text-secondary);
+        line-height: 1.7;
+        text-wrap: pretty;
+    }
+
+    .ds-text-gradient,
+    .text-gradient {
+        background: linear-gradient(125deg, var(--accent-primary) 0%, var(--accent-secondary) 55%, var(--accent-hover) 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* ── Glass & Elevated Surfaces ── */
+    .ds-glass,
+    .glass {
+        background: var(--glass-bg);
+        backdrop-filter: blur(16px) saturate(160%);
+        -webkit-backdrop-filter: blur(16px) saturate(160%);
+        border-block-end: 1px solid var(--glass-border);
+    }
+
+    .ds-surface {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-xs);
+    }
+
+    .ds-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-xl);
+        box-shadow: var(--shadow-xs), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition:
+            border-color var(--duration-base) var(--ease-out),
+            box-shadow var(--duration-base) var(--ease-out),
+            transform var(--duration-base) var(--ease-out),
+            background-color var(--duration-base) var(--ease-out);
+    }
+
+    .ds-card--interactive:hover {
+        border-color: var(--accent-soft-border);
+        box-shadow: var(--shadow-md);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .ds-card--interactive:hover {
+            transform: translateY(-3px);
+        }
+    }
+
+    /* ── Buttons ── */
+    .ds-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-block-size: 2.75rem;
+        padding-inline: 1.375rem;
+        padding-block: 0.625rem;
+        border-radius: var(--radius-md);
+        font-size: 0.9375rem;
+        font-weight: 600;
+        line-height: 1.2;
+        text-decoration: none;
+        cursor: pointer;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-base) var(--ease-out),
+            transform var(--duration-fast) var(--ease-out);
+    }
+
+    .ds-btn:disabled {
+        opacity: 0.48;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .ds-btn--sm {
+        min-block-size: 2.25rem;
+        padding-inline: 0.9375rem;
+        padding-block: 0.45rem;
+        font-size: 0.8125rem;
+        border-radius: var(--radius-sm);
+    }
+
+    .ds-btn--primary {
+        background: var(--text-primary);
+        color: var(--text-inverted);
+        box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    }
+
+    .ds-btn--primary:hover:not(:disabled) {
+        background: var(--accent-primary);
+        color: #ffffff;
+        box-shadow: var(--shadow-accent), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .ds-btn--primary:hover:not(:disabled),
+        .ds-btn--accent:hover:not(:disabled) {
+            transform: translateY(-1px);
+        }
+    }
+
+    .ds-btn--accent {
+        background: var(--accent-primary);
+        color: #ffffff;
+        box-shadow: var(--shadow-accent);
+    }
+
+    .ds-btn--accent:hover:not(:disabled) {
+        background: var(--accent-hover);
+    }
+
+    .ds-btn--secondary {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        border-color: var(--border-default);
+        box-shadow: var(--shadow-xs);
+    }
+
+    .ds-btn--secondary:hover:not(:disabled) {
+        background: var(--bg-subtle);
+        border-color: var(--border-strong);
+    }
+
+    .ds-btn--ghost {
+        background: transparent;
+        color: var(--text-secondary);
+    }
+
+    .ds-btn--ghost:hover:not(:disabled) {
+        background: var(--bg-subtle);
+        color: var(--text-primary);
+    }
+
+    /* ── Badges & Chips ── */
+    .ds-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding-inline: 0.75rem;
+        padding-block: 0.3rem;
+        border-radius: var(--radius-full);
+        font-size: 0.75rem;
+        font-weight: 600;
+        line-height: 1.2;
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .ds-badge--accent {
+        background: var(--accent-soft);
+        color: var(--accent-primary);
+        border-color: var(--accent-soft-border);
+    }
+
+    .ds-badge--live {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-default);
+        box-shadow: var(--shadow-xs);
+    }
+
+    .ds-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        padding-inline: 0.65rem;
+        padding-block: 0.25rem;
+        border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 500;
+        background: var(--bg-subtle);
+        color: var(--text-secondary);
+        border: 1px solid var(--border-subtle);
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard);
+    }
+
+    /* ── Form Controls ── */
+    .ds-input,
+    .ds-textarea {
+        display: block;
+        inline-size: 100%;
+        padding-inline: 0.95rem;
+        padding-block: 0.7rem;
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        border: 1px solid var(--border-default);
+        border-radius: var(--radius-md);
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        transition:
+            border-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard);
+    }
+
+    .ds-input::placeholder,
+    .ds-textarea::placeholder {
+        color: var(--text-muted);
+    }
+
+    .ds-input:focus,
+    .ds-textarea:focus {
+        outline: none;
+        border-color: var(--accent-primary);
+        box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    /* ── Architectural Hero Backdrop ── */
+    .ds-hero-backdrop {
+        position: relative;
+        overflow: clip;
+        background-image:
+            radial-gradient(ellipse 68% 55% at 50% -12%, var(--aura-primary), transparent 72%),
+            radial-gradient(ellipse 45% 40% at 82% 18%, var(--aura-secondary), transparent 70%),
+            linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+            linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+        background-position: center top, center top, center top, center top;
+    }
+
+    /* ── Semantic Divider ── */
+    .ds-divider {
+        border: 0;
+        border-block-start: 1px solid var(--border-subtle);
+    }
+
+    /* ── Shared Navigation Utilities (Back Link & Language Pill Switcher) ── */
+    .ds-back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        text-decoration: none;
+        transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    .ds-back-link:hover {
+        color: var(--text-primary);
+    }
+
+    .ds-lang-switch {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.2rem;
+        border-radius: var(--radius-full);
+        background: var(--bg-subtle);
+        border: 1px solid var(--border-subtle);
+    }
+
+    .ds-lang-pill {
+        padding: 0.28rem 0.75rem;
+        border-radius: var(--radius-full);
+        font-size: 0.78rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: var(--text-muted);
+        transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            color var(--duration-fast) var(--ease-standard);
+    }
+
+    .ds-lang-pill:hover {
+        color: var(--text-primary);
+    }
+
+    .ds-lang-pill.is-active {
+        background: var(--bg-surface);
+        color: var(--text-primary);
+        font-weight: 600;
+        box-shadow: var(--shadow-xs);
+    }
+
+@keyframes ds-editorial-rise {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes ds-light-breathe {
+    from {
+        opacity: 0.48;
+        transform: scale(0.98) translateY(0);
+    }
+    to {
+        opacity: 0.74;
+        transform: scale(1.06) translateY(10px);
+    }
+}

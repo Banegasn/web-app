@@ -1,0 +1,85 @@
+/* ==========================================================================
+   banegasn.dev — Base Styles, Accessibility & Typography Foundations
+   ========================================================================== */
+
+html {
+    height: 100%;
+    overflow-x: clip;
+    text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Accessible Focus Ring */
+:where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
+    border-radius: var(--radius-xs);
+}
+
+/* Text Selection */
+::selection {
+    background: var(--accent-soft);
+    color: var(--accent-primary);
+}
+
+/* Refined Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-strong);
+    border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+/* Skip to Content Link (WCAG 2.4.1) */
+.skip-link {
+    position: fixed;
+    inset-block-start: -100%;
+    inset-inline-start: 1rem;
+    z-index: 9999;
+    padding: 0.75rem 1.25rem;
+    border-radius: var(--radius-md);
+    background: var(--text-primary);
+    color: var(--text-inverted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-md);
+}
+
+.skip-link:focus {
+    inset-block-start: 1rem;
+}
+
+/* CDK Dialog Backdrop Polish */
+.cdk-overlay-dark-backdrop {
+    background: rgba(9, 13, 22, 0.62);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
