@@ -32,16 +32,6 @@
     gap: 1.5rem;
 }
 
-.hero-kicker {
-    margin: 0;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 500;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-}
-
 .hero-title {
     font-size: clamp(2.9rem, 6.8vw, 5.4rem);
     line-height: 1.04;
@@ -206,7 +196,6 @@
         animation: ds-light-breathe 12s ease-in-out infinite alternate;
     }
 
-    .hero-kicker,
     .hero-title,
     .hero-subtitle,
     .hero-actions,
