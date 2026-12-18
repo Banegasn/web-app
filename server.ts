@@ -2,6 +2,7 @@ import { renderSitemap } from './server/sitemap';
 import { CommonEngine } from '@angular/ssr/node';
 import bootstrap from './server/runtime-bootstrap';
 import { useRuntimePosts } from './server/posts-source';
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { adminRequestIsAuthorized, createAuthRouter } from './server/admin-auth';
 import { createAdminRouter, createMediaRouter } from './server/admin';
@@ -65,6 +66,9 @@ export function app(): express.Express {
     useRuntimePosts(posts);
     const engine = new CommonEngine({ allowedHosts: ['banegasn.dev'] });
     const shell = readFileSync(indexHtml, 'utf8');
+    const buildVersion =
+        process.env['RAILWAY_DEPLOYMENT_ID']?.slice(0, 8) ||
+        createHash('sha1').update(shell).digest('hex').slice(0, 8);
     const rendered = new Map<string, Promise<string>>();
     let renderedVersion = posts.contentVersion;
     server.get('/sitemap.xml', (_req, res) => {
@@ -84,10 +88,10 @@ export function app(): express.Express {
         if (isAdmin) {
             res.setHeader('Cache-Control', 'no-store, private');
         } else {
-            const etag = `W/"html-v${posts.contentVersion}-${req.path}"`;
+            const etag = `W/"html-b${buildVersion}-v${posts.contentVersion}-${req.path}"`;
             res.setHeader(
                 'Cache-Control',
-                'public, max-age=60, s-maxage=300, stale-while-revalidate=86400',
+                'public, max-age=0, s-maxage=60, must-revalidate',
             );
             res.setHeader('Vary', 'Accept-Encoding');
             res.setHeader('ETag', etag);
@@ -138,12 +142,10 @@ export function app(): express.Express {
             index: 'index.html',
             setHeaders: (res, filePath) => {
                 if (filePath.endsWith('.html')) {
-                    // These files are immutable for a deployment. Give the CDN a
-                    // short, explicit TTL so Cloudflare can cache the prerendered
-                    // HTML instead of forwarding every crawler request to Railway.
+                    // Keep HTML fresh across deploys while allowing short edge caching.
                     res.setHeader(
                         'Cache-Control',
-                        'public, max-age=300, s-maxage=600, stale-while-revalidate=86400',
+                        'public, max-age=0, s-maxage=60, must-revalidate',
                     );
                 }
                 if (
@@ -164,6 +166,14 @@ export function app(): express.Express {
     server.get('/posts/*', (_req, res) => {
         res.status(404).type('text/plain').send('Post not found');
     });
+
+    // Never serve the SPA HTML shell for missing static assets (e.g. stale hashed chunks).
+    server.get(
+        /\.(?:js|mjs|css|map|json|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|eot|txt|xml)$/i,
+        (_req, res) => {
+            res.status(404).setHeader('Cache-Control', 'no-store').type('text/plain').send('Not found');
+        },
+    );
 
     // Other routes use the client shell; public blog routes render the live database above.
     server.get('**', (_req, res) => {
